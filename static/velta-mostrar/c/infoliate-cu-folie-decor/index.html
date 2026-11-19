@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Înfoliate cu folie decor – Velta Doors</title>
+<meta name="description" content="Înfoliate cu folie decor – Velta Doors">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--pad:clamp(20px,4.5vw,64px)}
+body{background:var(--bg);color:var(--ink)}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{padding:0 var(--pad)}
+section{padding:clamp(64px,8vw,112px) var(--pad) 0}
+header.site{display:flex;align-items:center;gap:28px;padding:16px var(--pad);border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:20}
+header.site .logo img{height:50px;width:auto}
+header.site nav{display:flex;gap:24px;font-size:15px}
+header.site nav a:hover,header.site nav a.on{color:var(--acc)}
+header.site form{margin-left:auto;display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line);padding:6px 0;min-width:0;flex:0 1 300px}
+header.site input{border:0;background:none;font:inherit;font-size:15px;color:var(--ink);outline:none;flex:1;min-width:0}
+header.site .buy{font-size:15px;font-weight:500;border-bottom:1.5px solid var(--acc);padding-bottom:2px;white-space:nowrap}
+.menu-btn{display:none;background:none;border:0;font:inherit;font-size:15px;color:var(--ink);cursor:pointer}
+.crumb{font-size:14px;color:var(--soft);padding:22px var(--pad) 0}
+.crumb a:hover{color:var(--ink)}
+.lead{font-size:19px;color:var(--soft);max-width:640px;margin-top:14px}
+.btn{display:inline-block;background:var(--ink);color:var(--bg);padding:14px 22px;font-weight:500;font-size:15px}
+.btn.l{background:none;color:var(--ink);border:1px solid var(--ink)}
+.more{font-weight:500;border-bottom:1.5px solid var(--acc);padding-bottom:2px}
+.sh{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:32px}
+/* grilă produse */
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:40px 22px}
+.card .ph{aspect-ratio:4/5;background:var(--tint);overflow:hidden}
+.card .ph img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.card:hover .ph img{transform:scale(1.035)}
+.card h3{font-family:var(--ui);font-size:16px;font-weight:500;letter-spacing:0;margin-top:12px}
+.card p{font-size:14px;color:var(--soft)}
+.card[hidden]{display:none}
+.dots{display:flex;gap:5px;margin-top:6px}
+.dot{width:14px;height:14px;border-radius:50%;border:1px solid rgba(0,0,0,.15);display:inline-block}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px}
+.chip{border:1px solid var(--line);background:none;padding:8px 14px;font:inherit;font-size:14px;color:var(--ink);cursor:pointer}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip .dot{width:10px;height:10px;vertical-align:-1px;margin-right:6px}
+/* pagina de categorie */
+.cat-top{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,64px);align-items:end;padding:28px var(--pad) 0}
+.cat-top .ph{aspect-ratio:16/10;background:var(--tint) center/cover}
+.cat-top .bar{width:44px;height:6px;background:var(--c);margin-bottom:18px}
+.subs{display:flex;gap:28px;flex-wrap:wrap;margin-top:22px;font-size:15px}
+.subs a{border-bottom:1px solid var(--line);padding-bottom:3px}
+.subs a:hover{border-color:var(--c)}
+/* pagina de produs */
+.prod{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);padding:24px var(--pad) 0;align-items:start}
+.gal .main{background:var(--tint);aspect-ratio:4/5;display:flex;align-items:center;justify-content:center}
+.gal .main img{max-height:100%;object-fit:contain;mix-blend-mode:multiply}
+.gal .th{display:flex;gap:10px;margin-top:10px}
+.gal .th img{width:84px;height:100px;object-fit:contain;background:var(--tint);cursor:pointer;mix-blend-mode:multiply;border:1px solid transparent}
+.gal .th img.on{border-color:var(--ink)}
+.info .col{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--soft)}
+.info .col i{width:10px;height:10px;background:var(--c);display:inline-block}
+.info h1{font-size:clamp(34px,3.6vw,52px);margin:10px 0 14px}
+.info .desc{font-size:18px;max-width:520px}
+.fin{margin-top:26px}
+.fin h3,.specs h3{font-family:var(--ui);font-size:14px;font-weight:600;letter-spacing:0;margin-bottom:10px}
+.fin .dots .dot{width:26px;height:26px}
+.fin .dots{gap:10px;flex-wrap:wrap;align-items:center}
+.fin span{font-size:14px;color:var(--soft);margin-right:12px}
+.acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.specs{margin-top:36px;border-top:1px solid var(--line)}
+.specs>div{padding:18px 0;border-bottom:1px solid var(--line)}
+.specs ul{list-style:none;font-size:15.5px;line-height:1.75}
+.specs details summary{cursor:pointer;font-size:14px;font-weight:600}
+.specs details ul{margin-top:10px;font-size:14px;color:var(--soft)}
+/* pagini de text */
+.textpage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,640px);gap:clamp(28px,6vw,96px);padding:28px var(--pad) 0}
+.prose h2{font-size:clamp(24px,2.2vw,30px);margin:1.6em 0 .5em}
+.prose h2:first-child{margin-top:0}
+.prose h3{font-size:19px;margin:1.3em 0 .4em}
+.prose p,.prose li{margin-bottom:.8em;color:var(--ink)}
+.prose ul{padding-left:1.1em}
+.side img{width:100%;margin-bottom:16px}
+/* magazine */
+.stores{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:28px;padding:24px var(--pad) 0}
+#map{height:620px;background:var(--tint)}
+.slist{max-height:620px;overflow:auto;border-top:1px solid var(--line)}
+.slist .s{padding:14px 0;border-bottom:1px solid var(--line);font-size:15px}
+.slist .s b{display:block;font-weight:600}
+.slist .s span{color:var(--soft);font-size:14px}
+.sfind{display:flex;gap:10px;margin-bottom:16px}
+.sfind input{flex:1;border:1px solid var(--line);padding:12px 14px;font:inherit;background:none;color:var(--ink)}
+.ask{display:flex;gap:10px;max-width:640px;border:1px solid var(--line);padding:6px 6px 6px 16px;align-items:center;background:var(--bg)}
+.ask input{flex:1;border:0;font:inherit;outline:none;background:none;color:var(--ink);min-width:0}
+.ask button{border:0;background:var(--ink);color:var(--bg);padding:12px 18px;font:inherit;font-size:15px;cursor:pointer}
+footer.site{margin-top:clamp(80px,10vw,140px);padding:48px var(--pad);border-top:1px solid var(--line);display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:28px;font-size:15px;color:var(--soft)}
+footer.site b{display:block;color:var(--ink);font-weight:500;margin-bottom:8px}
+footer.site a:hover{color:var(--ink)}
+footer.site .roca img{height:46px;margin-top:6px}
+@media (max-width:1100px){header.site nav{display:none}.menu-btn{display:block}header.site.open nav{display:flex;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:var(--bg);padding:16px var(--pad);border-bottom:1px solid var(--line)}}
+@media (max-width:900px){
+ .grid{grid-template-columns:repeat(2,1fr);gap:28px 14px}
+ .cat-top,.prod,.textpage,.stores{grid-template-columns:1fr}
+ #map{height:320px}.slist{max-height:none}
+ footer.site{grid-template-columns:1fr 1fr}
+ header.site form{display:none}
+ .photoline,.two-mak,.withface,.hero-at,.blocks{grid-template-columns:1fr}
+ .coll-tech a{grid-template-columns:110px 1fr}.coll-tech img{width:110px;height:90px}.coll-tech a>.mono:last-child{display:none}
+ .faces{grid-template-columns:repeat(2,1fr)}
+ .hero-at .ph{min-height:52vh}
+}
+
+:root{--bg:#FFFFFF;--ink:#1F1D1B;--soft:#5F5A55;--line:#E4DED6;--tint:#ECE6DE;--acc:#9E0B15;--head:"Instrument Sans",system-ui,sans-serif;--ui:"Instrument Sans",system-ui,sans-serif}
+body{font:400 16.5px/1.6 var(--ui)}
+h1,h2,h3{font-family:var(--head);font-weight:600;letter-spacing:-.02em}
+h1{font-size:clamp(40px,5.4vw,80px);line-height:1}
+h2{font-size:clamp(28px,2.8vw,42px);line-height:1.08}
+.faces{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.faces img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.hero-mo .t{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap;padding:clamp(28px,4vw,48px) var(--pad) 0}
+.hero-mo .t p{max-width:440px;color:var(--soft)}
+.shelf{background:var(--tint);padding:40px var(--pad) 28px;margin-top:0}
+.shelf .row{display:flex;gap:18px;overflow-x:auto;padding-bottom:12px;scrollbar-width:thin}
+.shelf .door{flex:0 0 150px;text-align:center;font-size:14px}
+.shelf .door img{width:150px;height:220px;object-fit:contain;mix-blend-mode:multiply}
+.shelf .door b{display:block;font-weight:600;margin-top:6px}
+.blocks{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.blocks a{display:flex;flex-direction:column;justify-content:space-between;min-height:300px;padding:24px;color:#fff;background:var(--c) center/cover;position:relative;overflow:hidden}
+.blocks a .im{position:absolute;inset:0;background:center/cover;mix-blend-mode:multiply;opacity:.55;transition:opacity .6s}
+.blocks a:hover .im{opacity:.75}
+.blocks a *{position:relative}
+.blocks h3{font-size:30px;line-height:1.05}
+.blocks small{font-size:14px;opacity:.9}
+
+@media (max-width:900px){
+ .photoline,.two-mak,.withface,.hero-at,.blocks{grid-template-columns:1fr!important}
+ .photoline a .ph,.photoline a:first-child .ph{aspect-ratio:4/3;height:auto}
+ .withface img{max-width:320px}
+ .hero-casa{height:72vh}
+ h1{overflow-wrap:break-word}
+}
+</style></head>
+<body>
+<header class="site"><a class="logo" href="/velta-mostrar/"><img src="/velta-assets/LOGO_VELTA_DOORS-02.png" alt="Velta Doors"></a>
+<nav><a href="/velta-mostrar/c/usi-vopsite/">Uși vopsite</a><a href="/velta-mostrar/c/usi-infoliate-modulare/" class=on>Uși înfoliate</a><a href="/velta-mostrar/c/usi-culisante/">Culisante</a><a href="/velta-mostrar/c/usi-economice/">Economice</a><a href="/velta-mostrar/c/riflaje/">Riflaje</a><a href="/velta-mostrar/c/accesorii/">Accesorii</a><a href="/velta-mostrar/despre-noi/">Despre noi</a></nav>
+<form action="/velta-mostrar/cauta/" role="search"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.4"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.4"/></svg><input name="q" placeholder="Caută un model sau pune o întrebare" aria-label="Caută"></form>
+<a class="buy" href="/velta-mostrar/retea-de-vanzari/">Unde cumpăr</a>
+<button class="menu-btn" onclick="this.parentNode.classList.toggle('open')">Meniu</button></header>
+<main><div class="crumb"><a href="/velta-mostrar/">Acasă</a> / <a href="/velta-mostrar/c/infoliate-modulare/">Înfoliate modulare</a> / Înfoliate cu folie decor</div>
+<div class="cat-top" style="--c:#2E7F3A"><div><div class="bar"></div><h1>Înfoliate cu folie decor</h1><p class="lead">16 modele</p></div>
+<div class="ph" style="background-image:url(/velta-assets/c/INFOLIATE_CAPITOL-1-4ac450.jpg)"></div></div>
+<section style="padding-top:48px"><div class="chips"><button class="chip" data-f="alb"><i class="dot" style="background:#F4F3EF"></i>alb</button><button class="chip" data-f="antracit"><i class="dot" style="background:#3A3D40"></i>antracit</button><button class="chip" data-f="gri șampanie"><i class="dot" style="background:#BDB3A3"></i>gri șampanie</button><button class="chip" data-f="frasin"><i class="dot" style="background:#C9B79C"></i>frasin</button><button class="chip" data-f="șampanie"><i class="dot" style="background:#D9C7A7"></i>șampanie</button><button class="chip" data-f="negru"><i class="dot" style="background:#1F1F1F"></i>negru</button><button class="chip" data-f="wenge"><i class="dot" style="background:#4A3527"></i>wenge</button><button class="chip" data-f="gri"><i class="dot" style="background:#9A9B9C"></i>gri</button><button class="chip" data-f="gri stejar"><i class="dot" style="background:#9C948A"></i>gri stejar</button></div><div class="grid"><a class="card" href="/velta-mostrar/p/velta-karina-cu-geam/" data-f="alb|frasin|wenge"><div class="ph"><img loading="lazy" src="/velta-assets/p/KARINA-ALB-fcf875.jpg" alt="Velta Karina cu geam"></div><h3>Velta Karina cu geam</h3><p>Înfoliate cu folie decor</p><div class=dots><i class="dot" style="background:#F4F3EF" title="alb"></i><i class="dot" style="background:#C9B79C" title="frasin"></i><i class="dot" style="background:#4A3527" title="wenge"></i></div></a><a class="card" href="/velta-mostrar/p/velta-kira-plina/" data-f="gri șampanie|gri stejar|negru"><div class="ph"><img loading="lazy" src="/velta-assets/p/KIRA-PLIN-GRI-SAMPANIE-efd600.jpg" alt="Velta Kira plina"></div><h3>Velta Kira plina</h3><p>Înfoliate cu folie decor</p><div class=dots><i class="dot" style="background:#BDB3A3" title="gri șampanie"></i><i class="dot" style="background:#9C948A" title="gri stejar"></i><i class="dot" style="background:#1F1F1F" title="negru"></i></div></a><a class="card" href="/velta-mostrar/p/velta-bella-cu-geam/" data-f="alb|gri șampanie"><div class="ph"><img loading="lazy" src="/velta-assets/p/BELLA-GEAM-ALB-ea5569.jpg" alt="Velta Bella cu geam"></div><h3>Velta Bella cu geam</h3><p>Înfoliate cu folie decor</p><div class=dots><i class="dot" style="background:#F4F3EF" title="alb"></i><i class="dot" style="background:#BDB3A3" title="gri șampanie"></i></div></a><a class="card" href="/velta-mostrar/p/velta-bella-plina/" data-f="alb|gri șampanie"><div class="ph"><img loading="lazy" src="/velta-assets/p/BELLA-PLIN-ALB-acc0b5.jpg" alt="Velta Bella plină"></div><h3>Velta Bella plină</h3><p>Înfoliate cu folie decor</p><div class=dots><i class="dot" style="background:#F4F3EF" title="alb"></i><i class="dot" style="background:#BDB3A3" title="gri șampanie"></i></div></a><a class="card" href="/velta-mostrar/p/velta-tisa-plina/" data-f="antracit|frasin"><div class="ph"><img loading="lazy" src="/velta-assets/p/TISA-PLIN-ANTRACIT-207738.jpg" alt="Velta Tisa plină"></div><h3>Velta Tisa plină</h3><p>Înfoliate cu folie decor</p><div class=dots><i class="dot" style="background:#3A3D40" title="antracit"></i><i class="dot" style="background:#C9B79C" title="frasin"></i></div></a><a class="card" href="/velta-mostrar/p/velta-tisa-cu-geam/" data-f="frasin"><div class="ph"><img loading="lazy" src="/velta-assets/p/VELTA_TISA_FRASIN_GOL_INCHISA-4be84a.jpg" alt="Velta Tisa cu geam"></div><h3>Velta Tisa cu geam</h3><p>Înfoliate cu folie decor</p><div class=dots><i class="dot" style="background:#C9B79C" title="frasin"></i></div></a><a class="card" href="/velta-mostrar/p/velta-mirra/" data-f="antracit|șampanie"><div class="ph"><img loading="lazy" src="/velta-assets/p/MIRRA-WD-ANTRACIT-938e6e.jpg" alt="Velta Mirra"></div><h3>Velta Mirra</h3><p>Înfoliate cu folie decor</p><div class=dots><i class="dot" style="background:#3A3D40" title="antracit"></i><i class="dot" style="background:#D9C7A7" title="șampanie"></i></div></a><a class="card" href="/velta-mostrar/p/velta-maya-2/" data-f="gri|șampanie"><div class="ph"><img loading="lazy" src="/velta-assets/p/VELTA_MAYA_GRI_SAMPANIE_GOL_INCHISA-631591.jpg" alt="Velta Maya cu geam"></div><h3>Velta Maya cu geam</h3><p>Înfoliate cu folie decor</p><div class=dots><i class="dot" style="background:#9A9B9C" title="gri"></i><i class="dot" style="background:#D9C7A7" title="șampanie"></i></div></a><a class="card" href="/velta-mostrar/p/velta-lotru/" data-f="șampanie"><div class="ph"><img loading="lazy" src="/velta-assets/p/VELTA_LOTRU_GRI_SAMPANIE_GOL_INCHISA-961293.jpg" alt="Velta Lotru"></div><h3>Velta Lotru</h3><p>Înfoliate cu folie decor</p><div class=dots><i class="dot" style="background:#D9C7A7" title="șampanie"></i></div></a><a class="card" href="/velta-mostrar/p/velta-linneya/" data-f="antracit"><div class="ph"><img loading="lazy" src="/velta-assets/p/VELTA_LINNEYA_GOL_INCHISA-cf71d8.jpg" alt="Velta Linneya"></div><h3>Velta Linneya</h3><p>Înfoliate cu folie decor</p><div class=dots><i class="dot" style="background:#3A3D40" title="antracit"></i></div></a><a class="card" href="/velta-mostrar/p/velta-kira/" data-f=""><div class="ph"><img loading="lazy" src="/velta-assets/p/VELTA_KIRA_GRI_SAMPANIE_GOL_FARA_PERVAZ_INCHISA-467337.jpg" alt="Velta Kira cu geam"></div><h3>Velta Kira cu geam</h3><p>Înfoliate cu folie Alkorcel</p></a><a class="card" href="/velta-mostrar/p/velta-dora/" data-f="alb"><div class="ph"><img loading="lazy" src="/velta-assets/p/VELTA_DORA_GOL_INCHISA-e26f62.jpg" alt="Velta Dora"></div><h3>Velta Dora</h3><p>Înfoliate cu folie Alkorcel</p><div class=dots><i class="dot" style="background:#F4F3EF" title="alb"></i></div></a><a class="card" href="/velta-mostrar/p/velta-della/" data-f="alb|antracit"><div class="ph"><img loading="lazy" src="/velta-assets/p/VELTA_DELLA_GOL_INCHISA-1e09d4.jpg" alt="Velta Della"></div><h3>Velta Della</h3><p>Înfoliate cu folie decor</p><div class=dots><i class="dot" style="background:#F4F3EF" title="alb"></i><i class="dot" style="background:#3A3D40" title="antracit"></i></div></a><a class="card" href="/velta-mostrar/p/velta-amira-2/" data-f="alb|wenge"><div class="ph"><img loading="lazy" src="/velta-assets/p/VELTA_AMIRA_GOL_INCHISA-452514.jpg" alt="Velta Amyra cu geam"></div><h3>Velta Amyra cu geam</h3><p>Înfoliate cu folie decor</p><div class=dots><i class="dot" style="background:#F4F3EF" title="alb"></i><i class="dot" style="background:#4A3527" title="wenge"></i></div></a><a class="card" href="/velta-mostrar/p/velta-amira/" data-f="alb"><div class="ph"><img loading="lazy" src="/velta-assets/p/AMIRA-PLIN-WENGE-1-129fbb.jpg" alt="Velta Amyra plină"></div><h3>Velta Amyra plină</h3><p>Înfoliate cu folie decor</p><div class=dots><i class="dot" style="background:#F4F3EF" title="alb"></i></div></a><a class="card" href="/velta-mostrar/p/velta-mod-panel/" data-f="alb|negru"><div class="ph"><img loading="lazy" src="/velta-assets/p/MOD-PANEL-ALB-77ef67.jpg" alt="Velta Mod Panel"></div><h3>Velta Mod Panel</h3><p>Înfoliate cu folie decor</p><div class=dots><i class="dot" style="background:#F4F3EF" title="alb"></i><i class="dot" style="background:#1F1F1F" title="negru"></i></div></a></div></section><script>
+// filtrul de finisaj pe grilă
+document.querySelectorAll('.chips [data-f]').forEach(b=>b.onclick=()=>{const on=!b.classList.contains('on');document.querySelectorAll('.chips [data-f]').forEach(x=>x.classList.remove('on'));if(on)b.classList.add('on');const f=on?b.dataset.f:'';document.querySelectorAll('.grid .card').forEach(c=>c.hidden=!!f&&!c.dataset.f.split('|').includes(f))});
+</script></main>
+<footer class="site">
+<div><b>Velta Doors. O ușă. O promisiune. Un acasă.</b>Str. Principală nr. 94, Petelea, Jud. Mureș, România.<br>+40 746 233107 · office@veltadoors.ro</div>
+<div><b>Produse</b><a href="/velta-mostrar/c/usi-vopsite/">Uși vopsite</a><br><a href="/velta-mostrar/c/usi-infoliate-modulare/">Uși înfoliate</a><br><a href="/velta-mostrar/c/usi-culisante/">Uși culisante</a><br><a href="/velta-mostrar/c/usi-economice/">Uși economice</a><br><a href="/velta-mostrar/c/riflaje/">Riflaje</a><br><a href="/velta-mostrar/c/accesorii/">Accesorii</a></div>
+<div><b>Velta Doors</b><a href="/velta-mostrar/despre-noi/">Despre noi</a><br><a href="/velta-mostrar/sustenabilitate/">Sustenabilitate</a><br><a href="/velta-mostrar/cariere/">Cariere</a><br><a href="/velta-mostrar/contact/">Contact</a><br><a href="https://www.veltadoors.ro/wp-content/uploads/2025/10/VELTA_DOORS_CATALOG_2025.pdf">Catalog 2025 (PDF)</a></div>
+<div><b>Legal</b><a href="/velta-mostrar/politica-de-confidentialitate/">Politica de confidențialitate</a><br><a href="/velta-mostrar/termeni-si-conditii/">Termeni și condiții</a><div class="roca"><img src="/velta-assets/blacklogoroca@2x.png" alt="ROCA Industry"></div></div>
+</footer>
+</body></html>
