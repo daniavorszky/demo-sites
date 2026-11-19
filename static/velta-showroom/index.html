@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Velta Doors — direcția A: Showroom</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=DM+Sans:opsz,wght@9..40,400;9..40,500&display=swap" rel="stylesheet">
+<style>
+:root{--bone:#F3EFE8;--ink:#0E1E2E;--brass:#A8763E;--oak:#6B4F36;--text:#3A3530;--rule:#DCD3C6;--pad:clamp(20px,4.5vw,64px)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bone);color:var(--ink);font:400 17px/1.65 "DM Sans",system-ui,sans-serif}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.serif{font-family:"Instrument Serif",serif;font-weight:400;letter-spacing:-.01em}
+.k{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--oak)}
+header{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:22px var(--pad);border-bottom:1px solid var(--rule);position:sticky;top:0;background:var(--bone);z-index:5}
+header .logo img{height:54px;width:auto}
+nav{display:flex;gap:32px;font-size:15px}
+nav a:hover{color:var(--brass)}
+.hdr-r{display:flex;gap:18px;align-items:center;font-size:15px}
+.btn{display:inline-block;padding:16px 26px;background:var(--ink);color:var(--bone);font-weight:500;font-size:16px}
+.btn-o{padding:12px 18px;border:1px solid var(--ink)}
+.link{padding:16px 2px;border-bottom:1px solid var(--brass);font-weight:500}
+.hero{display:grid;grid-template-columns:minmax(0,520px) 1fr;gap:clamp(32px,4.5vw,64px);padding-left:var(--pad);min-height:min(78vh,760px)}
+.hero .txt{display:flex;flex-direction:column;justify-content:flex-end;gap:26px;padding:48px 0 72px}
+.hero h1{text-wrap:balance;font-size:clamp(56px,6.6vw,96px);line-height:.96}
+.hero p{font-size:19px;color:var(--text);max-width:420px}
+.hero .cta{display:flex;gap:18px;flex-wrap:wrap;padding-top:8px}
+.hero .img{background:url(/velta-assets/CALSS_LIVING_CAPITOL.jpg) 25% center/cover}
+section{padding:clamp(72px,10vw,140px) var(--pad) 0}
+.sh{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap;margin-bottom:48px}
+.sh h2{font-size:clamp(44px,4.6vw,64px);line-height:1}
+.sh p{max-width:400px;color:var(--text)}
+.coll{display:grid;grid-template-columns:1.45fr 1fr;gap:24px}
+.coll .col{display:grid;gap:24px}
+.card .ph{overflow:hidden;background:#e7e1d7}
+.card img{width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.card:hover img{transform:scale(1.04)}
+.card .big{height:580px}.card .sm{height:262px}
+.card .cap{display:flex;justify-content:space-between;gap:16px;padding-top:14px;font-size:17px}
+.card .cap b{font-weight:500}.card .cap span{color:var(--oak)}
+.more{display:flex;gap:40px;flex-wrap:wrap;border-top:1px solid var(--rule);margin-top:40px;padding-top:26px}
+.more a:hover{color:var(--brass)}
+.story{display:grid;grid-template-columns:560px 1fr;gap:clamp(40px,7vw,96px);align-items:center;padding-bottom:clamp(72px,10vw,140px)}
+.story .ph{height:640px;background:url(/velta-assets/2.jpg) center/cover}
+.story .t{display:flex;flex-direction:column;gap:26px}
+.story h2{font-size:clamp(38px,3.8vw,52px);line-height:1.08}
+.story p{color:var(--text);font-size:18px}
+.stats{display:flex;gap:40px;flex-wrap:wrap;border-top:1px solid var(--rule);padding-top:26px}
+.stats b{display:block;font:400 48px/1.05 "Instrument Serif",serif;color:var(--brass);white-space:nowrap}
+.stats span{font-size:15px;color:var(--text)}
+.dark{display:grid;grid-template-columns:1.1fr 1fr;background:var(--ink);color:var(--bone)}
+.dark>div{padding:clamp(56px,7vw,96px) var(--pad)}
+.dark h2{font-size:clamp(40px,4vw,56px);line-height:1.05;margin-bottom:22px}
+.dark p{color:#C9C2B6;max-width:520px}
+.search{display:flex;justify-content:space-between;max-width:560px;border-bottom:1px solid var(--brass);padding:18px 0;margin:28px 0 14px}
+.search input{background:none;border:0;color:var(--bone);font:inherit;flex:1;outline:none}
+.search input::placeholder{color:#8E8A82}
+.search button{background:none;border:0;color:#E7C79B;font:500 17px "DM Sans";cursor:pointer}
+.dark .ask{border-left:1px solid #26384A;display:flex;flex-direction:column;gap:18px}
+.bub{padding:14px 18px;max-width:420px;font-size:16px;line-height:1.5}
+.bub.q{align-self:flex-end;background:#26384A}
+.bub.a{background:var(--bone);color:var(--ink)}
+.btn-b{align-self:flex-start;background:#E7C79B;color:var(--ink);padding:16px 24px;font-weight:500}
+.mean{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,7vw,96px);padding-bottom:clamp(72px,10vw,140px)}
+.mean h2{font-size:clamp(40px,4vw,56px);line-height:1.05}
+.mean p{color:var(--text);margin-bottom:14px}
+.mean strong{font-weight:500;color:var(--ink)}
+footer{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap;padding:56px var(--pad);border-top:1px solid var(--rule);font-size:15px;color:var(--text)}
+footer .serif{font-size:28px;color:var(--ink);line-height:1.2}
+footer .roca{display:flex;flex-direction:column;align-items:flex-end;gap:6px;font-size:13px;color:var(--oak)}
+footer .roca img{height:55px}
+.fab{position:fixed;right:24px;bottom:24px;background:var(--ink);color:var(--bone);padding:14px 20px;font-weight:500;box-shadow:0 6px 24px rgba(14,30,46,.25);z-index:9}
+.burger{display:none}
+@media (max-width:1100px){nav{display:none}.burger{display:block;font-size:15px}}
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr;padding:0}
+  .hero .img{order:-1;height:62vh}
+  .hero .txt{padding:36px var(--pad) 56px}
+  .coll{grid-template-columns:1fr}
+  .card .big{height:440px}
+  .story{grid-template-columns:1fr}.story .ph{height:420px}
+  .dark{grid-template-columns:1fr}.dark .ask{border-left:0;border-top:1px solid #26384A}
+  .mean{grid-template-columns:1fr}
+  .hdr-r .lang{display:none}
+  footer .roca{align-items:flex-start}
+}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="#"><img src="/velta-assets/LOGO_VELTA_DOORS-02.png" alt="Velta Doors"></a>
+  <nav><a href="#colectii">Uși de interior</a><a href="#colectii">Riflaje</a><a href="#colectii">Accesorii</a><a href="#poveste">Despre noi</a><a href="#">Sustenabilitate</a><a href="#">Cariere</a></nav>
+  <div class="hdr-r"><span class="lang">RO / EN</span><a class="btn-o" href="#magazine">Unde cumpăr</a><span class="burger">Meniu</span></div>
+</header>
+
+<div class="hero">
+  <div class="txt">
+    <span class="k">Uși de interior · Petelea, Mureș</span>
+    <h1 class="serif">Uși pentru fiecare dintre noi</h1>
+    <p>Când închizi ușa în urma ta, începe acasă. Velta Doors. O ușă. O promisiune. Un acasă.</p>
+    <div class="cta"><a class="btn" href="#colectii">Portofoliu produse</a><a class="link" href="#magazine">Rețea de vânzări</a></div>
+  </div>
+  <div class="img" role="img" aria-label="Ușă Velta Class Living albă"></div>
+</div>
+
+<section id="colectii">
+  <div class="sh"><h2 class="serif">Portofoliu produse</h2><p>Colecția noastră include o gamă variată de uși de interior disponibile în diferite stiluri, culori și finisaje. Descoperă-le pe toate!</p></div>
+  <div class="coll">
+    <a class="card" href="#"><div class="ph big"><img src="/velta-assets/PANTOGRAFATA_CAPITOL.jpg" alt="" style="object-position:20% center"></div><div class="cap"><b>Uși vopsite</b><span>Pantografate · Premium Living · Class Living</span></div></a>
+    <div class="col">
+      <a class="card" href="#"><div class="ph sm"><img src="/velta-assets/INFOLIATE_CAPITOL.jpg" alt="" style="object-position:30% center"></div><div class="cap"><b>Uși infoliate modulare</b><span>Alkorcel · Decor</span></div></a>
+      <a class="card" href="#"><div class="ph sm"><img src="/velta-assets/ambient-panou-acustic-stejar.jpg" alt="" style="object-position:left center"></div><div class="cap"><b>Riflaje</b><span>Panou acustic · Panou decorativ</span></div></a>
+    </div>
+  </div>
+  <div class="more"><a href="#">Uși culisante →</a><a href="#">Uși economice →</a><a href="#">Accesorii →</a><a href="#" style="color:var(--oak)">Catalog Velta Doors 2025 (PDF) ↓</a></div>
+</section>
+
+<section id="poveste">
+  <div class="story">
+    <div class="ph" role="img" aria-label="Șlefuirea unei uși în fabrică"></div>
+    <div class="t">
+      <span class="k">Povestea noastră</span>
+      <h2 class="serif">Povestea ușii începe cu mult înainte de a ajunge în casa ta.</h2>
+      <p>Incepe în pădure, de unde lemnul provine și se continuă în 2 fabrici locale din zona Reghinului, unde cu ajutorul măiestriei oamenilor și a tehnologiei moderne, materia primă se transformă într-un produs care “prinde viață” în casele noastre.</p>
+      <div class="stats">
+        <div><b>250,000</b><span>de produse anual</span></div>
+        <div><b>22,000 mp</b><span>suprafață de producție Workshop Doors</span></div>
+        <div><b>2019</b><span>primul producător de uși modulare</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="dark" id="magazine">
+  <div>
+    <h2 class="serif">Rețea de vânzări</h2>
+    <p>Folosește harta de mai jos pentru a găsi cel mai apropiat magazin al partenerilor noștri autorizați</p>
+    <form class="search" onsubmit="return false"><input placeholder="Orașul sau județul tău" aria-label="Oraș sau județ"><button>Caută →</button></form>
+    <p style="font-size:15px">sau Caută după locația ta</p>
+  </div>
+  <div class="ask">
+    <span class="k" style="color:#E7C79B">Aveți întrebări?</span>
+    <div class="bub q">Ce ușă se potrivește pentru o baie mică?</div>
+    <div class="bub a">Asistentul răspunde din catalogul Velta Doors și te trimite la fișa ușii sau la cel mai apropiat magazin.</div>
+    <a class="btn-b" href="#">Întreabă-ne</a>
+  </div>
+</div>
+
+<section>
+  <div class="mean">
+    <h2 class="serif">Ce înseamnă ușa Velta Doors</h2>
+    <div>
+      <p>Când închizi ușa în urma ta, începe acasă.</p>
+      <p>Locul în care ești liber să fii tu – oricând, oricum.</p>
+      <p>Velta Doors înseamnă mai mult decât o ușă – e începutul unui cămin.</p>
+      <p><strong>Velta Doors – mereu liber, dincolo de prag</strong></p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div><div class="serif">Velta Doors. O ușă. O promisiune. Un acasă.</div>Str. Principală nr. 94, Petelea, Jud. Mureș, România.</div>
+  <div>+40 746 233107<br>office@veltadoors.ro</div>
+  <div>Politica de confidențialitate<br>Termeni și condiții</div>
+  <div class="roca"><span>O companie</span><img src="/velta-assets/blacklogoroca@2x.png" alt="ROCA Industry"></div>
+</footer>
+<a class="fab" href="#magazine">Întreabă-ne</a>
+</body>
+</html>

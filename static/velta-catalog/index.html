@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Velta Doors — direcția B: Catalog</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0B1F33;--brass:#B18146;--brass-t:#8A6531;--mist:#EEF0F2;--line:#D5DADF;--text:#3C4650;--muted:#5B6670;--pad:clamp(20px,4vw,56px)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#fff;color:var(--navy);font:400 16px/1.6 "Inter Tight",system-ui,sans-serif}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+header{display:flex;align-items:center;gap:36px;padding:18px var(--pad);border-bottom:1px solid #E3E6EA;position:sticky;top:0;background:#fff;z-index:5}
+header .logo img{height:54px;width:auto}
+nav{display:flex;gap:26px;font-weight:500;font-size:15px;flex-shrink:0}
+nav a:hover{color:var(--brass-t)}
+.q{display:flex;align-items:center;gap:10px;flex:1;background:var(--mist);padding:12px 16px;color:var(--muted);font-size:15px;min-width:0}
+.q input{border:0;background:none;font:inherit;color:var(--navy);flex:1;outline:none;min-width:0}
+.btn{display:inline-block;background:var(--navy);color:#fff;font-weight:600;padding:13px 18px;flex-shrink:0}
+.hero{display:grid;grid-template-columns:640px 1fr;min-height:560px}
+.hero .t{background:var(--navy);color:#fff;display:flex;flex-direction:column;justify-content:center;gap:24px;padding:56px var(--pad)}
+.hero h1{text-wrap:balance;font-size:clamp(48px,4.7vw,68px);font-weight:700;line-height:1.02;letter-spacing:-.03em}
+.hero p{color:#B9C3CD;font-size:18px;max-width:460px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+.b-brass{background:var(--brass);color:var(--navy);font-weight:600;padding:16px 22px}
+.b-line{border:1px solid #3A4E63;color:#fff;font-weight:600;padding:16px 22px}
+.hero .img{background:url(/velta-assets/PREMIUM_LIVING_CAPITOL.jpg) 60% center/cover}
+section{padding:88px var(--pad) 0}
+.sh{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+h2{font-size:clamp(34px,3.4vw,48px);font-weight:700;letter-spacing:-.02em;line-height:1.05}
+.all{font-weight:600;border-bottom:1.5px solid var(--brass);padding-bottom:4px}
+.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:28px 0 32px;font-weight:500;font-size:15px}
+.filters .lb{color:var(--muted);padding-right:6px}
+.filters .lb+.lb,.filters .gap{margin-left:18px}
+.chip{border:1px solid var(--line);padding:10px 16px;cursor:pointer;background:#fff;font:inherit;color:var(--navy)}
+.chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:40px 24px}
+.p .ph{aspect-ratio:314/346;overflow:hidden;background:#fff}
+.p img{width:100%;height:100%;object-fit:contain;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.p:hover img{transform:scale(1.04)}
+.p .cap{display:flex;justify-content:space-between;gap:12px;padding-top:14px}
+.p .cap b{font-weight:600}.p .cap span{color:var(--muted)}
+.p[hidden]{display:none}
+.cats{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.cat{position:relative;height:300px;overflow:hidden;background:#ccc}
+.cat img{width:100%;height:100%;object-fit:cover;transition:transform 1s}
+.cat:hover img{transform:scale(1.05)}
+.cat span{position:absolute;left:0;bottom:0;background:#fff;padding:12px 18px;font-weight:600}
+.duo{display:grid;grid-template-columns:1fr 520px;gap:24px}
+.box{padding:48px;display:flex;flex-direction:column;gap:18px}
+.box .k{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+.box h3{font-size:clamp(28px,2.6vw,36px);font-weight:700;line-height:1.1;letter-spacing:-.02em}
+.ai{background:var(--mist)}
+.ai .k{color:var(--brass-t)}
+.ai form{display:flex;justify-content:space-between;gap:12px;background:#fff;border:1px solid var(--line);padding:16px 18px}
+.ai input{border:0;font:inherit;flex:1;outline:none;min-width:0}
+.ai button{border:0;background:none;font:600 16px "Inter Tight";color:var(--navy);cursor:pointer}
+.shop{background:var(--navy);color:#fff}
+.shop .k{color:var(--brass)}
+.shop form{display:flex;justify-content:space-between;border-bottom:1px solid #3A4E63;padding:16px 0}
+.shop input{border:0;background:none;color:#fff;font:inherit;flex:1;outline:none}
+.shop input::placeholder{color:#8D9AA7}
+.shop button{border:0;background:none;color:var(--brass);font:600 16px "Inter Tight";cursor:pointer}
+footer{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;margin-top:96px;padding:48px var(--pad);border-top:1px solid #E3E6EA;font-size:15px;color:var(--text)}
+footer b{color:var(--navy)}
+footer .roca{display:flex;align-items:center;gap:10px;font-size:13px}
+footer .roca img{height:45px}
+@media (max-width:1180px){nav{display:none}}
+@media (max-width:960px){
+  .hero{grid-template-columns:1fr}.hero .img{order:-1;height:46vh}
+  .grid{grid-template-columns:repeat(2,1fr);gap:28px 16px}
+  .cats{grid-template-columns:1fr}.cat{height:220px}
+  .duo{grid-template-columns:1fr}.box{padding:32px 24px}
+  .filters{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px}
+  .chip{white-space:nowrap}
+  header{gap:14px}.q span{display:none}
+}
+@media (max-width:520px){.btn{padding:12px 12px;font-size:14px}.p .cap{flex-direction:column;gap:0}}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="#"><img src="/velta-assets/LOGO_VELTA_DOORS-02.png" alt="Velta Doors"></a>
+  <nav><a href="#produse">Uși vopsite</a><a href="#produse">Uși infoliate</a><a href="#gama">Culisante</a><a href="#gama">Economice</a><a href="#gama">Riflaje</a><a href="#gama">Accesorii</a><a href="#" style="color:var(--brass-t)">Outlet</a></nav>
+  <label class="q"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="5.5" stroke="#5B6670" stroke-width="1.5"/><path d="M11 11l3.5 3.5" stroke="#5B6670" stroke-width="1.5"/></svg><input id="q" placeholder="Caută un model, ex. Velta Cube" aria-label="Caută un model"></label>
+  <a class="btn" href="#magazine">Unde cumpăr</a>
+</header>
+
+<div class="hero">
+  <div class="t">
+    <h1>Uși către lumea ta</h1>
+    <p>Uși de interior cu personalitate, care îmbină funcționalitatea și calitatea materialelor cu un design modern.</p>
+    <div class="cta"><a class="b-brass" href="#produse">Portofoliu produse</a><a class="b-line" href="#">Catalog 2025 (PDF)</a></div>
+  </div>
+  <div class="img" role="img" aria-label="Ușă Velta albă, colecția Premium Living"></div>
+</div>
+
+<section id="produse">
+  <div class="sh"><h2>Portofoliu produse</h2><a class="all" href="#">Toate modelele →</a></div>
+  <div class="filters" role="group" aria-label="Filtre">
+    <span class="lb">Tip</span>
+    <button class="chip on" data-f="all">Toate</button>
+    <button class="chip" data-f="Pantografate">Pantografate</button>
+    <button class="chip" data-f="Premium Living">Premium Living</button>
+    <button class="chip" data-f="Class Living">Class Living</button>
+    <span class="lb gap">Geam</span>
+    <button class="chip" data-g="1">Cu geam</button>
+    <button class="chip" data-g="0">Plină</button>
+  </div>
+  <div class="grid" id="grid">
+    <a class="p" href="#" data-c="Pantografate" data-g="0"><div class="ph"><img src="/velta-assets/CUBE-ALB.jpg" alt="Velta Cube"></div><div class="cap"><b>Velta Cube</b><span>Pantografate</span></div></a>
+    <a class="p" href="#" data-c="Pantografate" data-g="0"><div class="ph"><img src="/velta-assets/prod-velta-wave.jpg" alt="Velta Wave"></div><div class="cap"><b>Velta Wave</b><span>Pantografate</span></div></a>
+    <a class="p" href="#" data-c="Pantografate" data-g="0"><div class="ph"><img src="/velta-assets/prod-velta-claire.jpg" alt="Velta Claire"></div><div class="cap"><b>Velta Claire</b><span>Pantografate</span></div></a>
+    <a class="p" href="#" data-c="Pantografate" data-g="0"><div class="ph"><img src="/velta-assets/prod-velta-three-lines.jpg" alt="Velta Three Lines"></div><div class="cap"><b>Velta Three Lines</b><span>Pantografate</span></div></a>
+    <a class="p" href="#" data-c="Premium Living" data-g="1"><div class="ph"><img src="/velta-assets/prod-velta-sara-cu-geam.jpg" alt="Velta Sara cu geam"></div><div class="cap"><b>Velta Sara cu geam</b><span>Premium Living</span></div></a>
+    <a class="p" href="#" data-c="Pantografate" data-g="0"><div class="ph"><img src="/velta-assets/prod-velta-fagaras.jpg" alt="Velta Fagaras"></div><div class="cap"><b>Velta Fagaras</b><span>Pantografate</span></div></a>
+    <a class="p" href="#" data-c="Class Living" data-g="0"><div class="ph"><img src="/velta-assets/prod-velta-signature.jpg" alt="Velta Signature"></div><div class="cap"><b>Velta Signature</b><span>Class Living</span></div></a>
+    <a class="p" href="#" data-c="Class Living" data-g="0"><div class="ph"><img src="/velta-assets/prod-velta-grace.jpg" alt="Velta Grace"></div><div class="cap"><b>Velta Grace</b><span>Class Living</span></div></a>
+  </div>
+</section>
+
+<section id="gama">
+  <div class="cats">
+    <a class="cat" href="#"><img src="/velta-assets/INFOLIATE_CAPITOL.jpg" alt="" style="object-position:30% center"><span>Uși infoliate modulare →</span></a>
+    <a class="cat" href="#"><img src="/velta-assets/CULISANTA_CAPITOL-1.jpg" alt=""><span>Uși culisante →</span></a>
+    <a class="cat" href="#"><img src="/velta-assets/ambient-panou-acustic-stejar.jpg" alt="" style="object-position:left center"><span>Riflaje →</span></a>
+  </div>
+</section>
+
+<section id="magazine">
+  <div class="duo">
+    <div class="box ai">
+      <span class="k">Aveți întrebări?</span>
+      <h3>Întreabă asistentul Velta Doors</h3>
+      <form onsubmit="return false"><input placeholder="Ex.: ușă albă cu geam pentru bucătărie, 80 cm" aria-label="Întrebare"><button>Trimite →</button></form>
+      <span style="color:var(--text);font-size:15px">Răspunde din catalog, cu link spre fișa modelului.</span>
+    </div>
+    <div class="box shop">
+      <span class="k">Rețea de vânzări</span>
+      <h3>Găsește cel mai apropiat magazin partener</h3>
+      <form onsubmit="return false"><input placeholder="Oraș sau județ" aria-label="Oraș sau județ"><button>Caută →</button></form>
+      <span style="color:#B9C3CD;font-size:15px">sau Caută după locația ta</span>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <b>Velta Doors. O ușă. O promisiune. Un acasă.</b>
+  <span>Str. Principală nr. 94, Petelea, Jud. Mureș · +40 746 233107 · office@veltadoors.ro</span>
+  <span class="roca">O companie <img src="/velta-assets/blacklogoroca@2x.png" alt="ROCA Industry"></span>
+</footer>
+<script>
+// filtrele demo: tip + geam + căutare după nume
+const st={f:'all',g:null,q:''};
+const ps=[...document.querySelectorAll('.p')];
+function run(){ps.forEach(p=>{const ok=(st.f==='all'||p.dataset.c===st.f)&&(st.g===null||p.dataset.g===st.g)&&p.textContent.toLowerCase().includes(st.q);p.hidden=!ok})}
+document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{st.f=b.dataset.f;document.querySelectorAll('[data-f]').forEach(x=>x.classList.toggle('on',x===b));run()});
+document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{const on=st.g!==b.dataset.g;st.g=on?b.dataset.g:null;document.querySelectorAll('[data-g]').forEach(x=>x.classList.toggle('on',on&&x===b));run()});
+document.getElementById('q').oninput=e=>{st.q=e.target.value.toLowerCase().trim();run();if(st.q)document.getElementById('produse').scrollIntoView({behavior:'smooth'})};
+</script>
+</body>
+</html>

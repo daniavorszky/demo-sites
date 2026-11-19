@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Velta Doors — direcția C: Fabrica</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500&display=swap" rel="stylesheet">
+<style>
+:root{--con:#E4E2DE;--gr:#1F2328;--brass:#C08A4A;--brass-t:#8A6531;--chip:#F7F5F2;--txt:#3A3F45;--mut:#C9C6C1;--pad:clamp(20px,4vw,56px)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--con);color:var(--gr);font:400 17px/1.6 "DM Sans",system-ui,sans-serif}
+a{color:inherit;text-decoration:none}
+.ar{font-family:"Archivo",sans-serif}
+.caps{font-family:"Archivo";font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+header{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:20px var(--pad);background:var(--gr);color:var(--chip);position:sticky;top:0;z-index:5}
+header .id{display:flex;align-items:center;gap:14px}
+header .id img{height:48px}
+header .id span{font:600 13px "Archivo";letter-spacing:.14em;color:#9A9690}
+nav{display:flex;gap:30px;font-size:14px}
+.hb{display:flex;gap:12px;font-size:14px}
+.hb a{padding:12px 16px}
+.o{border:1px solid #4A4F55}
+.br{background:var(--brass);color:var(--gr)}
+.hero{padding:clamp(48px,7vw,88px) var(--pad) 0}
+.hero h1{font:800 clamp(52px,8.9vw,128px)/1.09 "Archivo";letter-spacing:-.04em;text-transform:uppercase}
+.hero .row{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap;margin-top:40px}
+.hero p{font-size:20px;max-width:560px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;font-size:15px}
+.cta a{padding:18px 24px}
+.dk{background:var(--gr);color:var(--chip)}
+.ol{border:1.5px solid var(--gr)}
+.fig{display:grid;grid-template-columns:820fr 508fr;margin:64px var(--pad) 0}
+.fig .ph{min-height:560px;background:url(/velta-assets/INFOLIATE_CAPITOL.jpg) 25% center/cover}
+.fig .n{background:var(--gr);color:var(--chip);padding:44px 40px;display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+.fig .n div{border-bottom:1px solid #3A3F45;padding-bottom:22px}
+.fig .n b{display:block;font:800 clamp(52px,5.3vw,76px)/1 "Archivo";letter-spacing:-.03em}
+.fig .n span{color:var(--mut)}
+.fig .n .two{display:flex;gap:32px;border:0;padding:0}
+.fig .n .two b{font-size:44px}
+.fig .n .two div{border:0;padding:0}
+section{padding:clamp(72px,9vw,120px) var(--pad) 0}
+.lh{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;padding-bottom:28px;border-bottom:2px solid var(--gr)}
+.lh h2{font:800 clamp(38px,4.4vw,64px)/1 "Archivo";letter-spacing:-.03em;text-transform:uppercase}
+.row{display:flex;align-items:center;gap:32px;padding:26px 0;border-bottom:1px solid #B9B6B0}
+a.row:hover h3{color:var(--brass-t)}
+.row i{font:700 15px "Archivo";font-style:normal;color:var(--brass-t);width:48px;flex-shrink:0}
+.row h3{font:800 clamp(26px,2.8vw,40px)/1.1 "Archivo";letter-spacing:-.02em;text-transform:uppercase;flex:1}
+.row span{color:#4A4F55;font-size:16px}
+.row em{font:800 24px "Archivo";font-style:normal;width:40px;text-align:right;flex-shrink:0}
+.two{display:grid;grid-template-columns:1fr 560px;gap:24px}
+.two>div{padding:48px;display:flex;flex-direction:column;gap:18px}
+.two .k{font:700 13px "Archivo";letter-spacing:.14em;text-transform:uppercase}
+.two h3{font:800 34px/1.12 "Archivo";letter-spacing:-.02em}
+.lt{background:var(--chip)}.lt .k{color:var(--brass-t)}.lt p{color:var(--txt)}
+.dd{background:var(--gr);color:var(--chip)}.dd .k{color:var(--brass)}
+.dd form{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #4A4F55;padding:14px 0}
+.dd input{border:0;background:none;color:var(--chip);font:inherit;flex:1;outline:none;min-width:0}
+.dd input::placeholder{color:#9A9690}
+.dd button{border:0;background:none;color:var(--brass);font:700 15px "Archivo";cursor:pointer}
+.orig{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.orig div{border-top:2px solid var(--gr);padding-top:20px}
+.orig h3{font:800 28px "Archivo";text-transform:uppercase;margin-bottom:10px}
+.orig p{color:var(--txt)}
+footer{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;margin-top:120px;padding:48px var(--pad);background:var(--gr);color:var(--mut);font-size:15px}
+footer b{font:800 20px "Archivo";text-transform:uppercase;color:var(--chip)}
+footer .r{font:700 13px "Archivo";letter-spacing:.12em;color:var(--brass)}
+@media (max-width:1100px){nav{display:none}}
+@media (max-width:900px){
+  .hb .o{display:none}
+  header .id span{display:none}
+  .fig{grid-template-columns:1fr}.fig .ph{min-height:320px}
+  .two,.orig{grid-template-columns:1fr}.two>div{padding:32px 24px}
+  .row{gap:16px}.row span{display:none}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="id"><img src="/velta-assets/logo-velta-alb.png" alt="Velta Doors"><span>PETELEA · MUREȘ</span></div>
+  <nav class="caps"><a href="#gama">Produse</a><a href="#origini">Despre noi</a><a href="#">Sustenabilitate</a><a href="#">Cariere</a><a href="#">Contact</a></nav>
+  <div class="hb caps"><a class="o" href="#">Catalog 2025</a><a class="br" href="#magazine">Unde cumpăr</a></div>
+</header>
+
+<div class="hero">
+  <h1>Uși pentru fiecare dintre noi</h1>
+  <div class="row">
+    <p>Brandul Velta Doors s-a născut din uniunea a doi lideri de pe piață românească: Eco Euro Doors și Workshop Doors.</p>
+    <div class="cta caps"><a class="dk" href="#gama">Portofoliu produse</a><a class="ol" href="#origini">Despre noi</a></div>
+  </div>
+</div>
+
+<div class="fig">
+  <div class="ph" role="img" aria-label="Ușă Velta infoliată, decor lemn"></div>
+  <div class="n">
+    <div><b style="color:var(--brass)">250,000</b><span>de produse anual</span></div>
+    <div><b>2 fabrici</b><span>locale din zona Reghinului</span></div>
+    <div class="two"><div><b>2014</b><span>pionieratul ușilor fără falț</span></div><div><b>2019</b><span>primul producător de uși modulare</span></div></div>
+  </div>
+</div>
+
+<section id="gama">
+  <div class="lh"><h2>Portofoliu produse</h2><a class="caps" href="#" style="font-size:15px">Catalog 2025 · PDF ↓</a></div>
+  <a class="row" href="#"><i>01</i><h3>Uși vopsite</h3><span>Pantografate · Premium Living · Class Living</span><em>→</em></a>
+  <a class="row" href="#"><i>02</i><h3>Uși infoliate modulare</h3><span>Celulare · Alkorcel · Decor</span><em>→</em></a>
+  <a class="row" href="#"><i>03</i><h3>Uși culisante</h3><em>→</em></a>
+  <a class="row" href="#"><i>04</i><h3>Uși economice</h3><em>→</em></a>
+  <a class="row" href="#"><i>05</i><h3>Riflaje</h3><span>Panou acustic · Panou decorativ</span><em>→</em></a>
+  <a class="row" href="#"><i>06</i><h3>Accesorii</h3><em>→</em></a>
+</section>
+
+<section id="origini">
+  <div class="orig">
+    <div><h3>Eco Euro Doors</h3><p>Eco Euro Doors, cu o experiență de peste două decenii a investit constant în modernizare și eficientizarea unei fabrici de 10,000 mp dar mai ales în oamenii alături de care lucrează cu respect această resursă atât de prețioasă: lemnul.</p></div>
+    <div><h3>Workshop Doors</h3><p>Workshop Doors este un nume de referință în domeniul ușilor, prin pionieratul făcut în producția ușilor fără falț, în 2014, iar în 2019 devenind primul producător de uși modulare.</p></div>
+  </div>
+</section>
+
+<section id="magazine">
+  <div class="two">
+    <div class="lt">
+      <span class="k">Sustenabilitate</span>
+      <h3>Construim un model de afaceri etic, transparent și responsabil.</h3>
+      <p>Respectăm standarde înalte de calitate și siguranță, aplicând strategii pe termen lung și audituri riguroase.</p>
+    </div>
+    <div class="dd">
+      <span class="k">Rețea de vânzări</span>
+      <h3>Găsește cel mai apropiat magazin al partenerilor noștri autorizați</h3>
+      <form onsubmit="return false"><input placeholder="Oraș sau județ" aria-label="Oraș sau județ"><button>CAUTĂ →</button></form>
+      <span style="color:#9A9690;font-size:15px">Aveți întrebări? Asistentul Velta Doors răspunde din catalog. <a href="#" style="color:var(--brass)">Întreabă-ne →</a></span>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <b>Velta Doors – mereu liber, dincolo de prag</b>
+  <span>Str. Principală nr. 94, Petelea, Jud. Mureș · office@veltadoors.ro</span>
+  <span class="r">O COMPANIE ROCA INDUSTRY</span>
+</footer>
+</body>
+</html>
