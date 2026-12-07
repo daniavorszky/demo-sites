@@ -10,7 +10,8 @@
     localStorage.setItem('bb-lang', l);
     document.querySelectorAll('.lang button').forEach(b => b.classList.toggle('on', b.dataset.set === l));
   };
-  setLang(qs || localStorage.getItem('bb-lang') || 'fr');
+  // a page can force its language with <html data-default="en"> (the proposals hub)
+  setLang(qs || root.dataset.default || localStorage.getItem('bb-lang') || 'fr');
   // ?shot=1: final state for screenshots (no motion, no prototype ribbon)
   if (new URLSearchParams(location.search).has('shot')) root.classList.add('shot');
   document.addEventListener('click', e => {
