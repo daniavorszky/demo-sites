@@ -50,14 +50,28 @@ nav.top .menu a:hover::after{transform:scaleX(1);transform-origin:left}
 .exp ul:not(:hover) li:first-child .w,.exp li:hover .w{color:var(--navy);font-style:italic;transform:translateX(16px)}
 .exp li:hover .w .arr{opacity:1;transform:none}
 .exp ul:hover li:not(:hover) .w{color:var(--mute)}
-.follow{position:fixed;left:0;top:0;width:220px;height:260px;pointer-events:none;z-index:40;opacity:0;transform:translate(-50%,-50%) rotate(3deg) scale(.8);transition:opacity .3s, transform .3s;background:#eee center/cover}
-.follow.on{opacity:1;transform:translate(-50%,-50%) rotate(3deg) scale(1)}
+.follow{position:fixed;left:0;top:0;width:0;height:0;pointer-events:none;z-index:40}
+.follow figure{position:absolute;left:0;top:0;margin:0;width:170px;--o:calc(var(--i) - (var(--n) - 1) / 2);transform:translate(calc(-50% + var(--o) * 132px),calc(-50% + var(--o) * var(--o) * 10px)) rotate(calc(var(--o) * 5deg)) scale(.7);opacity:0;transition:opacity .3s calc(var(--i) * 50ms),transform .45s cubic-bezier(.2,.8,.1,1) calc(var(--i) * 50ms)}
+.follow figure img{display:block;width:170px;height:200px;object-fit:cover;object-position:top;background:#ECECEC;box-shadow:0 18px 40px -18px rgba(0,0,0,.35)}
+.follow figure figcaption{font:500 11px/1.3 "IBM Plex Mono",monospace;letter-spacing:.04em;margin-top:8px;color:#111;background:#fff;display:inline-block;padding:3px 6px}
+.follow.on figure{opacity:1;transform:translate(calc(-50% + var(--o) * 132px),calc(-50% + var(--o) * var(--o) * 10px)) rotate(calc(var(--o) * 5deg)) scale(1)}
 
 /* PINNED QUOTE */
 .pin{height:260vh;background:var(--navy);position:relative}
 .pin .stage{position:sticky;top:0;height:100vh;display:flex;align-items:center;gap:80px;padding:0 56px;color:#fff}
-.pin img{width:min(380px,28vw);aspect-ratio:3/4;object-fit:cover;filter:grayscale(1);clip-path:inset(100% 0 0 0);transition:clip-path 1.4s cubic-bezier(.6,.1,.2,1)}
-.pin.in img{clip-path:inset(0)}
+.por{position:relative;flex-shrink:0;width:min(380px,28vw);aspect-ratio:445/600}
+.por img{display:block;width:100%;height:100%;object-fit:cover;filter:grayscale(1);clip-path:inset(100% 0 0 0);transition:clip-path 1.4s cubic-bezier(.6,.1,.2,1)}
+.pin.in .por:not([data-v]) img{clip-path:inset(0)}
+/* scroll-linked variants: --p goes 0 → 1 as the quote lights up */
+.por[data-v] img{clip-path:none;transition:none}
+/* 1 · strips */
+.por[data-v="1"] img{opacity:0}
+.por .st{position:absolute;left:0;right:0;background:url(/bb-paris-assets/img/brandeis.png) no-repeat;background-size:100% auto;filter:grayscale(1);will-change:transform}
+/* 2 · developing photo */
+.por[data-v="2"] img{filter:grayscale(1) contrast(calc(1.6 - var(--p) * .6)) brightness(calc(.15 + var(--p) * .85)) blur(calc((1 - var(--p)) * 14px));transform:scale(calc(1.14 - var(--p) * .14))}
+.por[data-v="2"]{overflow:hidden}
+/* 3 · engraving lines */
+.por[data-v="3"] img{-webkit-mask-image:repeating-linear-gradient(to bottom,#000 0 calc(var(--p) * 6px + .01px),transparent calc(var(--p) * 6px + .01px) 6px);mask-image:repeating-linear-gradient(to bottom,#000 0 calc(var(--p) * 6px + .01px),transparent calc(var(--p) * 6px + .01px) 6px)}
 .pin .k{color:var(--lamp);margin-bottom:36px}
 .pin blockquote{font-size:clamp(34px,4.4vw,64px);line-height:1.06;letter-spacing:-.025em}
 .pin blockquote .wd{opacity:.14;transition:opacity .25s}
@@ -89,7 +103,7 @@ footer .addr{display:flex;flex-direction:column;align-items:flex-end;gap:16px;te
   .hero .row,.team .grid,footer,.exp .head{flex-direction:column;align-items:flex-start}
   .facade{width:100%}
   .pin .stage{flex-direction:column;justify-content:center;gap:28px}
-  .pin img{width:46vw}
+  .por{width:46vw}
   .grid{flex-wrap:wrap}.card{flex:1 1 45%}.card .ph{height:240px}
   footer .addr{align-items:flex-start;text-align:left}
 }
@@ -114,7 +128,7 @@ footer .addr{display:flex;flex-direction:column;align-items:flex-end;gap:16px;te
 <header class="hero">
   <div class="kicker mono rv"><span>Paris · Amsterdam</span><i></i><span data-l="fr">Conseil &amp; contentieux depuis 2021</span><span data-l="en">Advisory &amp; litigation since 2021</span></div>
   <h1 class="serif lines">
-    <span data-l="fr"><span class="ln"><span>Les affaires se gagnent</span></span><span class="ln"><span><span class="nv">bien avant</span> le juge. Avec</span></span><span class="ln"><span>du <span class="rot" data-rot><span class="on">courage.</span><span>stratégie.</span><span>précision.</span><span>indépendance.</span></span></span></span></span>
+    <span data-l="fr"><span class="ln"><span>Les affaires se gagnent</span></span><span class="ln"><span><span class="nv">bien avant</span> le juge. Avec</span></span><span class="ln"><span><span class="rot" data-rot><span class="on">du courage.</span><span>de la stratégie.</span><span>de la précision.</span><span>de l’indépendance.</span></span></span></span></span>
     <span data-l="en"><span class="ln"><span>Cases are won <span class="nv">long</span></span></span><span class="ln"><span><span class="nv">before</span> the judge. With</span></span><span class="ln"><span><span class="rot" data-rot><span class="on">courage.</span><span>strategy.</span><span>precision.</span><span>independence.</span></span></span></span></span>
   </h1>
   <div class="row">
@@ -129,18 +143,18 @@ footer .addr{display:flex;flex-direction:column;align-items:flex-end;gap:16px;te
 <section class="exp" id="exp">
   <div class="head rv"><span class="kicker mono">02 — <span data-l="fr">Nos expertises</span><span data-l="en">Our expertise</span></span><p><span data-l="fr">Nous avons un penchant pour les outsiders. Ceux qui bousculent les conventions et défient la majorité.</span><span data-l="en">We have a soft spot for outsiders. Those who challenge conventions and defy the majority.</span></p></div>
   <ul>
-    <li data-img="/bb-paris-assets/img/david.png"><span class="w serif"><span data-l="fr">Concurrence</span><span data-l="en">Competition</span> <span class="arr">→</span></span><span class="n mono">01</span></li>
-    <li data-img="/bb-paris-assets/img/sarah.png"><span class="w serif"><span data-l="fr">Droit des sociétés</span><span data-l="en">Corporate law</span> <span class="arr">→</span></span><span class="n mono">02</span></li>
-    <li data-img="/bb-paris-assets/img/serge.png"><span class="w serif"><span data-l="fr">Droit du travail</span><span data-l="en">Employment law</span> <span class="arr">→</span></span><span class="n mono">03</span></li>
-    <li data-img="/bb-paris-assets/img/damien.png"><span class="w serif"><span data-l="fr">Propriété intellectuelle</span><span data-l="en">Intellectual property</span> <span class="arr">→</span></span><span class="n mono">04</span></li>
-    <li data-img="/bb-paris-assets/img/luca.png"><span class="w serif"><span data-l="fr">Tech &amp; données</span><span data-l="en">Tech &amp; data</span> <span class="arr">→</span></span><span class="n mono">05</span></li>
+    <li data-people="sarah:Sarah Subrémon|david:David Reingewirtz|luca:Luca Nicco|toki:Tokinavalona Rakotonoely"><span class="w serif"><span data-l="fr">Concurrence</span><span data-l="en">Competition</span> <span class="arr">→</span></span><span class="n mono">01</span></li>
+    <li data-people="david:David Reingewirtz|damien:Damien Meyniel"><span class="w serif"><span data-l="fr">Contentieux des affaires</span><span data-l="en">Business litigation</span> <span class="arr">→</span></span><span class="n mono">02</span></li>
+    <li data-people="serge:Serge Wilinski|david:David Reingewirtz"><span class="w serif"><span data-l="fr">Droit des sociétés &amp; M&amp;A</span><span data-l="en">Corporate &amp; M&amp;A</span> <span class="arr">→</span></span><span class="n mono">03</span></li>
+    <li data-people="serge:Serge Wilinski"><span class="w serif"><span data-l="fr">Droit du travail</span><span data-l="en">Employment law</span> <span class="arr">→</span></span><span class="n mono">04</span></li>
+    <li data-people="damien:Damien Meyniel|david:David Reingewirtz"><span class="w serif"><span data-l="fr">Contrats &amp; conseil</span><span data-l="en">Contracts &amp; advisory</span> <span class="arr">→</span></span><span class="n mono">05</span></li>
   </ul>
   <div class="follow" id="follow"></div>
 </section>
 
 <section class="pin" id="pin" data-io>
   <div class="stage">
-    <img src="/bb-paris-assets/img/brandeis.png" alt="Louis D. Brandeis">
+    <div class="por" id="por"><img src="/bb-paris-assets/img/brandeis.png" alt="Louis D. Brandeis"></div>
     <div>
       <div class="k mono">03 — <span data-l="fr">DÉFIER L'IMMOBILISME</span><span data-l="en">CHALLENGING THE STATUS QUO</span></div>
       <blockquote class="serif" data-l="fr" data-words>« Nous ne répondons qu'à nos clients. C'est ce qui nous permet de vous dire ce que nous pensons, |plutôt que ce que vous espériez entendre. »</blockquote>
@@ -182,11 +196,18 @@ document.querySelectorAll('[data-rot]').forEach(r => {
 // cursor-follow portrait on expertise rows
 const f = document.getElementById('follow');
 let fx = 0, fy = 0, tx = 0, ty = 0;
+let fn = 1;
 document.querySelectorAll('.exp li').forEach(li => {
-  li.addEventListener('pointerenter', () => { f.style.backgroundImage = `url(${li.dataset.img})`; f.classList.add('on'); });
+  const ppl = li.dataset.people.split('|').map(x => x.split(':'));
+  li.addEventListener('pointerenter', () => {
+    fn = ppl.length;
+    f.innerHTML = ppl.map(([k, name], i) => `<figure style="--i:${i};--n:${fn}"><img src="/bb-paris-assets/img/${k}.png" alt=""><figcaption>${name}</figcaption></figure>`).join('');
+    requestAnimationFrame(() => f.classList.add('on'));
+  });
   li.addEventListener('pointerleave', () => f.classList.remove('on'));
 });
-addEventListener('pointermove', e => { tx = e.clientX + 140; ty = e.clientY; });
+// the fan sits to the right of the cursor, wider fans further right
+addEventListener('pointermove', e => { tx = e.clientX + 145 + (fn - 1) * 66; ty = e.clientY; });
 (function loop(){ fx += (tx - fx) * .14; fy += (ty - fy) * .14; f.style.left = fx + 'px'; f.style.top = fy + 'px'; requestAnimationFrame(loop); })();
 
 // pinned quote: words light up with scroll
@@ -196,8 +217,32 @@ document.querySelectorAll('[data-words]').forEach(bq => {
   bq.innerHTML = mk(a, '') + ' ' + mk(b, 'y');
 });
 const pin = document.getElementById('pin');
+// Brandeis portrait: ?brd=1 strips · 2 developing photo · 3 engraving lines (none = one-off wipe)
+const por = document.getElementById('por');
+const brd = new URLSearchParams(location.search).get('brd');
+const N = 8;
+if (brd) {
+  por.dataset.v = brd;
+  if (brd === '1') for (let k = 0; k < N; k++) {
+    const st = document.createElement('div'); st.className = 'st';
+    st.style.cssText = `top:${k * 100 / N}%;height:${100 / N + .2}%;background-position:0 ${k * 100 / (N - 1)}%`;
+    por.appendChild(st);
+  }
+}
+const strips = por.querySelectorAll('.st');
+const drawPortrait = q => {
+  por.style.setProperty('--p', q.toFixed(3));
+  strips.forEach((st, k) => {
+    // each strip arrives with its share of the quote, from alternating sides
+    const t = Math.min(1, Math.max(0, q * N - k * .85)), e = 1 - Math.pow(1 - t, 3);
+    st.style.transform = `translateX(${(k % 2 ? 1 : -1) * (1 - e) * 60}%)`;
+    st.style.opacity = e;
+  });
+};
+if (brd) drawPortrait(0);
 addEventListener('scroll', () => {
   const p = bbProgress(pin);
+  if (brd) drawPortrait(Math.min(1, p * 1.25));
   pin.querySelectorAll('blockquote').forEach(bq => {
     const ws = bq.querySelectorAll('.wd'), n = Math.round(p * 1.25 * ws.length);
     ws.forEach((w, i) => w.classList.toggle('lit', i < n));
