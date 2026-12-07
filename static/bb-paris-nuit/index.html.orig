@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="fr" data-lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>bureau Brandeis — B · Nuit (prototype)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/bb-paris-assets/base.css">
+<style>
+:root{--night:#0E1230;--navy:#26307A;--ivory:#F4F1EA;--lamp:#E3A857;--soft:rgba(244,241,234,.7)}
+body{background:var(--night);color:var(--ivory)}
+nav.top{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:24px 56px;transition:background .4s}
+nav.top.solid{background:rgba(14,18,48,.88);backdrop-filter:blur(10px)}
+nav.top .menu{display:flex;gap:44px;font-size:15px}
+nav.top .menu a{opacity:.85;transition:opacity .2s}nav.top .menu a:hover{opacity:1;color:var(--lamp)}
+.right{display:flex;gap:18px;align-items:center}
+.burger{width:44px;height:44px;border-radius:50%;border:1px solid rgba(244,241,234,.4);display:grid;place-items:center}
+
+/* HERO */
+.hero{position:relative;height:100vh;min-height:760px;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding:0 56px}
+.spot{position:absolute;inset:0;background:radial-gradient(520px circle at var(--x,72%) var(--y,45%),rgba(227,168,87,.30),rgba(227,168,87,.07) 40%,transparent 70%);transition:background .1s;pointer-events:none}
+.portraits{position:absolute;right:0;bottom:0;width:min(640px,46vw);height:88%}
+.portraits img{position:absolute;right:0;bottom:0;width:100%;height:100%;object-fit:contain;object-position:bottom right;opacity:0;transform:scale(1.03);transition:opacity 1.4s,transform 6s linear}
+.portraits img.on{opacity:.95;transform:scale(1)}
+.who{position:absolute;right:56px;bottom:48px;text-align:right;font-size:14px;line-height:1.5}
+.who span.r{color:rgba(244,241,234,.6)}
+.hero .copy{position:relative;max-width:860px;display:flex;flex-direction:column;gap:34px}
+.k{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--lamp)}
+.hero h1{font-size:clamp(56px,8.4vw,122px);line-height:.93;letter-spacing:-.035em;font-weight:400}
+.hero h1 em{color:var(--lamp)}
+.hero p{font-size:18px;line-height:1.55;color:var(--soft);max-width:480px}
+.stats{position:absolute;left:56px;bottom:48px;display:flex;gap:64px}
+.stats div{display:flex;flex-direction:column;gap:6px}
+.stats b{font-weight:400;font-size:48px;line-height:1}
+.stats small{font-size:12px;letter-spacing:.08em;color:rgba(244,241,234,.6)}
+
+/* PINNED CHAPTERS */
+.chap{height:400vh;position:relative;border-top:1px solid rgba(244,241,234,.12)}
+.chap .stage{position:sticky;top:0;height:100vh;display:flex;gap:80px;align-items:center;padding:0 56px}
+.chap .idx{width:300px;flex-shrink:0;display:flex;flex-direction:column;gap:18px;font-size:14px;letter-spacing:.06em}
+.chap .idx span{color:rgba(244,241,234,.35);transition:color .4s}
+.chap .idx span.on{color:var(--lamp)}
+.bar{width:2px;height:140px;background:rgba(244,241,234,.15);margin-top:8px}
+.bar i{display:block;width:2px;background:var(--lamp);height:0}
+.slides{position:relative;flex:1;height:520px}
+.slide{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:30px;opacity:0;transform:translateY(40px);transition:opacity .7s,transform .9s cubic-bezier(.2,.8,.1,1)}
+.slide.on{opacity:1;transform:none}
+.slide .num{font-size:200px;line-height:.8;letter-spacing:-.05em;color:rgba(244,241,234,.07)}
+.slide h3{font-weight:400;font-size:clamp(38px,5vw,72px);line-height:1.05;letter-spacing:-.03em;max-width:900px}
+.slide h3 em{color:var(--lamp)}
+.slide p{font-size:18px;line-height:1.6;color:var(--soft);max-width:620px}
+
+/* EXPERTISE */
+.exp{background:var(--ivory);color:var(--night);padding:120px 56px}
+.exp .head{display:flex;justify-content:space-between;align-items:flex-end;padding-bottom:48px}
+.exp h2{font-weight:400;font-size:clamp(48px,6vw,88px);letter-spacing:-.035em;line-height:1}
+.exp h2 em{color:var(--navy)}
+.exp .head p{max-width:400px;font-size:16px;line-height:1.55;color:#3B3F5C}
+.row{position:relative;display:flex;align-items:center;gap:40px;padding:30px 32px;border-top:1px solid var(--night);overflow:hidden;cursor:pointer}
+.row:last-child{border-bottom:1px solid var(--night)}
+.row::before{content:"";position:absolute;inset:0;background:var(--navy);transform:translateY(101%);transition:transform .55s cubic-bezier(.7,0,.2,1);z-index:0}
+.row:hover::before{transform:none}
+.row>*{position:relative;z-index:1;transition:color .4s}
+.row .n{width:60px;flex-shrink:0;font-size:13px;color:var(--navy)}
+.row h4{font-weight:400;width:560px;flex-shrink:0;font-size:44px;line-height:1.1;letter-spacing:-.02em}
+.row p{flex:1;font-size:16px;line-height:1.5;color:#3B3F5C}
+.row .a{width:40px;font-size:22px;transition:transform .5s,color .4s}
+.row:hover h4{color:var(--ivory);font-style:italic}.row:hover p{color:rgba(244,241,234,.8)}.row:hover .n,.row:hover .a{color:var(--lamp)}
+.row:hover .a{transform:rotate(45deg)}
+
+/* TEAM carousel */
+.team{padding:120px 0 120px 56px;overflow:hidden}
+.team .head{display:flex;justify-content:space-between;align-items:flex-end;padding-right:56px;margin-bottom:48px}
+.team h2{font-weight:400;font-size:clamp(48px,6vw,88px);letter-spacing:-.035em;line-height:1}
+.team h2 em{color:var(--lamp)}
+.arrows{display:flex;gap:12px}
+.arrows button{all:unset;cursor:pointer;width:56px;height:56px;border-radius:50%;border:1px solid rgba(244,241,234,.3);display:grid;place-items:center;font-size:20px;transition:.3s}
+.arrows button:last-child{background:var(--lamp);color:var(--night);border-color:var(--lamp)}
+.track{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;cursor:grab;padding-right:56px}
+.track::-webkit-scrollbar{display:none}
+.track.drag{cursor:grabbing;scroll-snap-type:none}
+.m{flex:0 0 320px;scroll-snap-align:start;display:flex;flex-direction:column;gap:14px;user-select:none}
+.m .ph{height:400px;background:#1B2150;transition:background .5s;overflow:hidden}
+.m .ph img{width:100%;height:100%;object-fit:cover;pointer-events:none;transition:transform .8s}
+.m:hover .ph{background:var(--navy)}.m:hover .ph img{transform:scale(1.04)}
+.m b{font-weight:400;font-size:24px;transition:color .3s}.m:hover b{color:var(--lamp)}
+.m small{font-size:12px;letter-spacing:.06em;color:rgba(244,241,234,.55);text-transform:uppercase}
+
+footer{background:var(--navy);padding:120px 56px 56px;display:flex;flex-direction:column;gap:56px}
+footer h2{font-weight:400;font-size:clamp(64px,10vw,150px);line-height:.9;letter-spacing:-.045em}
+footer h2 em{color:var(--lamp)}
+footer .bottom{display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(244,241,234,.25);padding-top:32px}
+.btn{display:inline-block;padding:20px 32px;border-radius:999px;background:var(--lamp);color:var(--night);font-size:17px}
+footer .addr{text-align:right;font-size:15px;line-height:1.6;color:rgba(244,241,234,.8)}
+
+@media (max-width:820px){
+  nav.top,.hero,.chap .stage,.exp,footer{padding-left:22px;padding-right:22px}.team{padding-left:22px}
+  nav.top .menu{display:none}
+  .portraits{width:80vw;height:60%;opacity:.5}
+  .stats{left:22px;gap:28px}.who{display:none}
+  .chap .stage{flex-direction:column;justify-content:center;gap:20px}.chap .idx{width:auto}.bar{display:none}
+  .slide .num{font-size:110px}
+  .hero h1{font-size:44px}
+  .row{flex-wrap:wrap;gap:12px}.row h4{width:auto;font-size:32px}
+  .exp .head,footer .bottom{flex-direction:column;align-items:flex-start;gap:20px}footer .addr{text-align:left}
+}
+</style>
+</head>
+<body>
+<nav class="top" id="nav">
+  <img src="/bb-paris-assets/img/logo-bb-white.svg" alt="bureau Brandeis" width="134" height="64">
+  <div class="menu">
+    <a href="#"><span data-l="fr">Le cabinet</span><span data-l="en">About us</span></a>
+    <a href="#exp"><span data-l="fr">Expertises</span><span data-l="en">Expertise</span></a>
+    <a href="#team"><span data-l="fr">Équipe</span><span data-l="en">Team</span></a>
+    <a href="#"><span data-l="fr">Publications</span><span data-l="en">Insights</span></a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div class="right mono"><div class="lang"><button data-set="fr">FR</button><button data-set="en">EN</button></div><span class="burger">≡</span></div>
+</nav>
+
+<header class="hero" id="hero">
+  <div class="spot" id="spot"></div>
+  <div class="portraits" id="pt">
+    <img class="on" src="/bb-paris-assets/img/david.png" alt="" data-n="David Reingewirtz" data-fr="Associé fondateur" data-en="Founding partner">
+    <img src="/bb-paris-assets/img/sarah.png" alt="" data-n="Sarah Subrémon" data-fr="Associée fondatrice" data-en="Founding partner">
+    <img src="/bb-paris-assets/img/serge.png" alt="" data-n="Serge Wilinski" data-fr="Associé" data-en="Partner">
+  </div>
+  <div class="copy">
+    <div class="k mono rv">● <span data-l="fr">Avocats d'affaires — Paris 8e</span><span data-l="en">Business lawyers — Paris 8th</span></div>
+    <h1 class="serif lines"><span data-l="fr"><span class="ln"><span>L'indépendance</span></span><span class="ln"><span>n'est pas une</span></span><span class="ln"><span><em>posture.</em></span></span></span><span data-l="en"><span class="ln"><span>Independence is</span></span><span class="ln"><span>not a <em>posture.</em></span></span></span></h1>
+    <p class="rv" data-d="3"><span data-l="fr">C'est elle qui fait toute la valeur de nos conseils — quand plaider, quand transiger, quand renoncer.</span><span data-l="en">It is what gives our advice its value — when to litigate, when to settle, when to walk away.</span></p>
+  </div>
+  <div class="stats">
+    <div><b class="serif" data-count="2021" data-from="1856">2021</b><small class="mono"><span data-l="fr">FONDÉ</span><span data-l="en">FOUNDED</span></small></div>
+    <div><b class="serif" data-count="15">15</b><small class="mono"><span data-l="fr">AVOCATS</span><span data-l="en">LAWYERS</span></small></div>
+    <div><b class="serif" data-count="2">2</b><small class="mono"><span data-l="fr">VILLES · PARIS, AMSTERDAM</span><span data-l="en">CITIES · PARIS, AMSTERDAM</span></small></div>
+  </div>
+  <div class="who" id="who"><span class="n">David Reingewirtz</span><br><span class="r"></span></div>
+</header>
+
+<section class="chap" id="chap">
+  <div class="stage">
+    <div class="idx mono">
+      <span class="on">01 — <span data-l="fr">STRATÉGIE</span><span data-l="en">STRATEGY</span></span>
+      <span>02 — <span data-l="fr">INDÉPENDANCE</span><span data-l="en">INDEPENDENCE</span></span>
+      <span>03 — <span data-l="fr">PRÉCISION</span><span data-l="en">PRECISION</span></span>
+      <span>04 — COURAGE</span>
+      <div class="bar"><i id="bar"></i></div>
+    </div>
+    <div class="slides">
+      <div class="slide on"><div class="num serif">01</div><h3 class="serif"><span data-l="fr">Certaines affaires se gagnent devant un juge. <em>La plupart se gagnent bien avant.</em></span><span data-l="en">Some cases are won in front of a judge. <em>Most are won long before.</em></span></h3><p><span data-l="fr">Nous lisons le dossier avant l'adversaire et gagnons le terrain avant l'audience.</span><span data-l="en">We read the file before the other side does and win the ground before the hearing.</span></p></div>
+      <div class="slide"><div class="num serif">02</div><h3 class="serif"><span data-l="fr">Nous vous disons ce que nous pensons, <em>pas ce que vous espériez entendre.</em></span><span data-l="en">We tell you what we think, <em>not what you hoped to hear.</em></span></h3><p><span data-l="fr">Quand l'opération vaut la peine d'être menée, et quand elle ne l'est pas. Quand il faut plaider, et quand il faut transiger.</span><span data-l="en">When a deal is worth doing, and when it is not. When to take a case to court, and when to settle.</span></p></div>
+      <div class="slide"><div class="num serif">03</div><h3 class="serif"><span data-l="fr">Chaque mot d'un acte compte. <em>Chaque délai aussi.</em></span><span data-l="en">Every word in a filing matters. <em>So does every deadline.</em></span></h3><p><span data-l="fr">Le droit, mais aussi l'économie et l'avis des experts : la méthode du « Brandeis Brief ».</span><span data-l="en">The law, but also economics and expert evidence: the “Brandeis Brief” method.</span></p></div>
+      <div class="slide"><div class="num serif">04</div><h3 class="serif"><span data-l="fr">Prendre position contre l'ordre établi. <em>Surtout contre lui.</em></span><span data-l="en">Taking a stand against the establishment. <em>Especially against it.</em></span></h3><p><span data-l="fr">Nous avons un penchant pour les outsiders : ceux qui bousculent les conventions et défient la majorité.</span><span data-l="en">We have a soft spot for outsiders: those who challenge conventions and defy the majority.</span></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="exp" id="exp">
+  <div class="head"><h2 class="serif rv"><span data-l="fr">Nos <em>expertises</em></span><span data-l="en">Our <em>expertise</em></span></h2><p class="rv" data-d="1"><span data-l="fr">Conseil et contentieux, pour les grands groupes, les ETI, les PME et leurs dirigeants.</span><span data-l="en">Advisory and litigation for large groups, mid-sized companies, SMEs and their executives.</span></p></div>
+  <div class="row rv"><span class="n mono">01</span><h4 class="serif"><span data-l="fr">Droit de la concurrence</span><span data-l="en">Competition law</span></h4><p><span data-l="fr">Pratiques anticoncurrentielles, contrôle des concentrations, enquêtes et contentieux indemnitaire.</span><span data-l="en">Anti-competitive practices, merger control, investigations and damages litigation.</span></p><span class="a">↗</span></div>
+  <div class="row rv" data-d="1"><span class="n mono">02</span><h4 class="serif"><span data-l="fr">Droit des sociétés</span><span data-l="en">Corporate law</span></h4><p><span data-l="fr">Opérations stratégiques, gouvernance, conflits entre associés et responsabilité des dirigeants.</span><span data-l="en">Strategic transactions, governance, shareholder disputes and directors' liability.</span></p><span class="a">↗</span></div>
+  <div class="row rv" data-d="2"><span class="n mono">03</span><h4 class="serif"><span data-l="fr">Droit du travail</span><span data-l="en">Employment law</span></h4><p><span data-l="fr">Restructurations, relations sociales, contentieux prud'homal à fort enjeu.</span><span data-l="en">Restructurings, labour relations, high-stakes employment litigation.</span></p><span class="a">↗</span></div>
+  <div class="row rv" data-d="3"><span class="n mono">04</span><h4 class="serif"><span data-l="fr">IP, tech &amp; données</span><span data-l="en">IP, tech &amp; data</span></h4><p><span data-l="fr">Propriété intellectuelle, nouvelles technologies, protection des données.</span><span data-l="en">Intellectual property, new technologies, data protection.</span></p><span class="a">↗</span></div>
+</section>
+
+<section class="team" id="team">
+  <div class="head"><h2 class="serif rv"><span data-l="fr">Ceux qui <em>plaident.</em></span><span data-l="en">Those who <em>plead.</em></span></h2><div class="arrows"><button id="prev">←</button><button id="next">→</button></div></div>
+  <div class="track" id="track">
+    <div class="m"><div class="ph"><img src="/bb-paris-assets/img/david.png" alt=""></div><b class="serif">David Reingewirtz</b><small class="mono"><span data-l="fr">Associé fondateur</span><span data-l="en">Founding partner</span></small></div>
+    <div class="m"><div class="ph"><img src="/bb-paris-assets/img/sarah.png" alt=""></div><b class="serif">Sarah Subrémon</b><small class="mono"><span data-l="fr">Associée fondatrice</span><span data-l="en">Founding partner</span></small></div>
+    <div class="m"><div class="ph"><img src="/bb-paris-assets/img/serge.png" alt=""></div><b class="serif">Serge Wilinski</b><small class="mono"><span data-l="fr">Associé</span><span data-l="en">Partner</span></small></div>
+    <div class="m"><div class="ph"><img src="/bb-paris-assets/img/damien.png" alt=""></div><b class="serif">Damien Meyniel</b><small class="mono"><span data-l="fr">Avocat collaborateur senior</span><span data-l="en">Senior associate</span></small></div>
+    <div class="m"><div class="ph"><img src="/bb-paris-assets/img/luca.png" alt=""></div><b class="serif">Luca Nicco</b><small class="mono"><span data-l="fr">Avocat collaborateur</span><span data-l="en">Associate</span></small></div>
+    <div class="m"><div class="ph"><img src="/bb-paris-assets/img/toki.png" alt=""></div><b class="serif">Tokinavalona Rakotonoely</b><small class="mono"><span data-l="fr">Avocat collaborateur</span><span data-l="en">Associate</span></small></div>
+    <div class="m"><div class="ph"><img src="/bb-paris-assets/img/justine.png" alt=""></div><b class="serif">Justine Savin</b><small class="mono">Legal Advisor</small></div>
+  </div>
+</section>
+
+<footer id="contact">
+  <img src="/bb-paris-assets/img/logo-bb-white.svg" alt="bureau Brandeis" width="200" height="95">
+  <h2 class="serif lines"><span data-l="fr"><span class="ln"><span>Une affaire <em>sensible ?</em></span></span></span><span data-l="en"><span class="ln"><span>A sensitive <em>matter?</em></span></span></span></h2>
+  <div class="bottom"><a class="btn" href="#" data-magnet><span data-l="fr">Prendre rendez-vous</span><span data-l="en">Book a meeting</span> →</a><div class="addr">22 avenue Franklin D. Roosevelt, 75008 Paris<br>info@bureaubrandeis.fr · +33 (0)1 89 16 06 90</div></div>
+</footer>
+
+<div class="proto"><a href="/bb-paris-propuneri/">← <span data-l="fr">Les 3 directions</span><span data-l="en">All 3 directions</span></a> · B · Nuit</div>
+
+<script src="/bb-paris-assets/base.js"></script>
+<script>
+// nav turns solid after the hero
+const nav = document.getElementById('nav');
+addEventListener('scroll', () => nav.classList.toggle('solid', scrollY > innerHeight * .8), { passive: true });
+
+// lamp follows the cursor (eased)
+const hero = document.getElementById('hero'), spot = document.getElementById('spot');
+let sx = 72, sy = 45, tx = 72, ty = 45;
+hero.addEventListener('pointermove', e => { const r = hero.getBoundingClientRect(); tx = (e.clientX - r.left) / r.width * 100; ty = (e.clientY - r.top) / r.height * 100; });
+(function lamp(){ sx += (tx - sx) * .08; sy += (ty - sy) * .08; spot.style.setProperty('--x', sx + '%'); spot.style.setProperty('--y', sy + '%'); requestAnimationFrame(lamp); })();
+
+// partners' portraits cross-fade every 5 s, caption follows the language
+const imgs = [...document.querySelectorAll('#pt img')], who = document.getElementById('who');
+let pi = 0;
+const caption = () => { const im = imgs[pi]; who.querySelector('.n').textContent = im.dataset.n; who.querySelector('.r').textContent = im.dataset[document.documentElement.dataset.lang]; };
+caption(); document.addEventListener('click', () => setTimeout(caption, 0));
+setInterval(() => { imgs[pi].classList.remove('on'); pi = (pi + 1) % imgs.length; imgs[pi].classList.add('on'); caption(); }, 5000);
+
+// pinned chapters driven by scroll
+const chap = document.getElementById('chap'), slides = chap.querySelectorAll('.slide'), idx = chap.querySelectorAll('.idx>span'), bar = document.getElementById('bar');
+addEventListener('scroll', () => {
+  const p = bbProgress(chap), k = Math.min(3, Math.floor(p * 4));
+  slides.forEach((s, i) => s.classList.toggle('on', i === k));
+  idx.forEach((s, i) => s.classList.toggle('on', i === k));
+  bar.style.height = (p * 100) + '%';
+}, { passive: true });
+
+// draggable team carousel + arrows
+const tr = document.getElementById('track');
+let down = false, x0 = 0, s0 = 0;
+tr.addEventListener('pointerdown', e => { down = true; x0 = e.clientX; s0 = tr.scrollLeft; tr.classList.add('drag'); tr.setPointerCapture(e.pointerId); });
+tr.addEventListener('pointermove', e => { if (down) tr.scrollLeft = s0 - (e.clientX - x0); });
+tr.addEventListener('pointerup', () => { down = false; tr.classList.remove('drag'); });
+document.getElementById('next').onclick = () => tr.scrollBy({ left: 340, behavior: 'smooth' });
+document.getElementById('prev').onclick = () => tr.scrollBy({ left: -340, behavior: 'smooth' });
+</script>
+</body>
+</html>
