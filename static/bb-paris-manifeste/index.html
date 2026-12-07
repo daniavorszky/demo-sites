@@ -217,9 +217,9 @@ document.querySelectorAll('[data-words]').forEach(bq => {
   bq.innerHTML = mk(a, '') + ' ' + mk(b, 'y');
 });
 const pin = document.getElementById('pin');
-// Brandeis portrait: ?brd=1 strips · 2 developing photo · 3 engraving lines (none = one-off wipe)
+// Brandeis portrait: ?brd=1 strips · 2 developing photo · 3 engraving lines (default 1; ?brd=0 = one-off wipe)
 const por = document.getElementById('por');
-const brd = new URLSearchParams(location.search).get('brd');
+let brd = new URLSearchParams(location.search).get('brd') || '1'; if (brd === '0') brd = null;
 const N = 8;
 if (brd) {
   por.dataset.v = brd;
