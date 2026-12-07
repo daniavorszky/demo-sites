@@ -48,3 +48,9 @@ html[data-lang="fr"] [data-l="en"],html[data-lang="en"] [data-l="fr"]{display:no
 }
 html,body{overflow-x:clip}
 h1,h2,h3{text-wrap:balance}
+
+.shot *,.shot *::before,.shot *::after{transition:none!important;animation-play-state:paused!important}
+.shot .rv,.shot .lines .ln>span,.shot .pop{opacity:1!important;transform:none!important}
+.shot .draw{clip-path:none!important}
+.shot .proto{display:none!important}
+.shot .facade img{filter:none!important}

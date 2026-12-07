@@ -13,31 +13,33 @@ h1{font-size:clamp(44px,6vw,84px);line-height:1;letter-spacing:-.035em;max-width
 h1 em{color:#26307A}
 .lead{max-width:640px;font-size:17px;line-height:1.6;color:#4B4A46}
 .dirs{display:flex;gap:16px}
-.d{flex:1;min-height:420px;border-radius:28px;padding:36px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .5s cubic-bezier(.2,.8,.1,1)}
-.d:hover{transform:translateY(-10px)}
-.d small{font-size:13px;letter-spacing:.08em}
-.d h2{font-size:56px;line-height:1;letter-spacing:-.03em;font-weight:400}
+.d{flex:1;position:relative;border-radius:28px;overflow:hidden;display:flex;flex-direction:column;background:var(--bg);transition:transform .5s cubic-bezier(.2,.8,.1,1),box-shadow .5s}
+.d .shot{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;-webkit-mask-image:linear-gradient(to bottom,#000 72%,transparent);mask-image:linear-gradient(to bottom,#000 72%,transparent);transform-origin:top center;transition:transform 1.2s cubic-bezier(.2,.8,.1,1)}
+.d:hover{transform:translateY(-10px);box-shadow:0 30px 60px -30px rgba(20,24,40,.35)}
+.d:hover .shot{transform:scale(1.04)}
+.d .txt{padding:8px 36px 36px;display:flex;flex-direction:column;flex:1}
+.d small{display:none}
+.d h2{font-size:56px;line-height:1;letter-spacing:-.03em;font-weight:400;margin-bottom:12px}
 .d p{font-size:16px;line-height:1.55;max-width:360px}
-.d span.go{font-size:15px}
-.a{background:#fff;color:#111}.a h2 em{color:#26307A}
-.b{background:#0E1230;color:#F4F1EA}.b h2 em{color:#E3A857}.b p{color:rgba(244,241,234,.75)}
-.c{background:#D7E7E5;color:#1F3F3B}.c h2 em{color:#356B66}
-@media(max-width:900px){body{padding:22px}.dirs,header{flex-direction:column;gap:20px}}
+.d span.go{font-size:15px;margin-top:auto;padding-top:20px}
+.a{--bg:#fff;color:#111}.a h2 em{color:#26307A}
+.b{--bg:#0E1230;color:#F4F1EA}.b h2 em{color:#E3A857}.b p{color:rgba(244,241,234,.75)}
+.c{--bg:#D7E7E5;color:#1F3F3B}.c h2 em{color:#356B66}
+@media(max-width:900px){body{padding:22px}.dirs{flex-direction:column;gap:20px}}
 </style>
 </head>
 <body>
 <header>
   <img src="/bb-paris-assets/img/logo-bb-navy.svg" alt="bureau Brandeis" width="150" height="72">
-  <div style="display:flex;align-items:center;gap:20px"><span class="mono" style="font-size:12px;letter-spacing:.06em;color:#6B6A66"><span data-l="fr">Proposition</span><span data-l="en">Proposal</span> · DigitalGuild.Agency</span><div class="lang mono"><button data-set="fr">FR</button><button data-set="en">EN</button></div></div>
 </header>
 <div style="display:flex;flex-direction:column;gap:24px">
   <h1 class="serif"><span data-l="fr">Page d'accueil : <em>trois directions.</em></span><span data-l="en">Homepage: <em>three directions.</em></span></h1>
-  <p class="lead"><span data-l="fr">Prototypes animés, en français et en anglais (sélecteur en haut). Faites défiler et survolez : chaque direction a sa propre façon de bouger.</span><span data-l="en">Animated prototypes, in French and English (switch at the top). Scroll and hover: each direction moves in its own way.</span></p>
+  <p class="lead"><span data-l="fr">Prototypes animés, en français et en anglais (sélecteur dans chaque page). Faites défiler et survolez : chaque direction a sa propre façon de bouger.</span><span data-l="en">Animated prototypes, in French and English (switch on each page). Scroll and hover: each direction moves in its own way.</span></p>
 </div>
 <div class="dirs">
-  <a class="d a" href="/bb-paris-manifeste/"><small class="mono">A</small><div><h2 class="serif">Manifeste</h2><p><span data-l="fr">Éditorial et typographique. Le mot qui change, la façade qui se dessine, les expertises en grand.</span><span data-l="en">Editorial and typographic. The changing word, the façade drawing itself, expertise writ large.</span></p></div><span class="go">→</span></a>
-  <a class="d b" href="/bb-paris-nuit/"><small class="mono">B</small><div><h2 class="serif"><em>Nuit</em></h2><p><span data-l="fr">Cinématique. La lumière qui suit le curseur, les associés en grand, quatre chapitres au défilement.</span><span data-l="en">Cinematic. Light that follows the cursor, the partners up front, four chapters on scroll.</span></p></div><span class="go">→</span></a>
-  <a class="d c" href="/bb-paris-blocs/"><small class="mono">C</small><div><h2 class="serif">Blocs</h2><p><span data-l="fr">Modulaire, aux couleurs de bureau Brandeis Amsterdam. Gravures, cartes empilées, blocs vivants.</span><span data-l="en">Modular, in bureau Brandeis Amsterdam's colours. Engravings, stacked cards, living blocks.</span></p></div><span class="go">→</span></a>
+  <a class="d a" href="/bb-paris-manifeste/"><img class="shot" src="/bb-paris-assets/img/shot-a.jpg" alt="" loading="lazy"><div class="txt"><div><h2 class="serif">Manifeste</h2><p><span data-l="fr">Éditorial et typographique. Le mot qui change, la façade qui se dessine, les expertises en grand.</span><span data-l="en">Editorial and typographic. The changing word, the façade drawing itself, expertise writ large.</span></p></div><span class="go">→</span></div></a>
+  <a class="d b" href="/bb-paris-nuit/"><img class="shot" src="/bb-paris-assets/img/shot-b.jpg" alt="" loading="lazy"><div class="txt"><div><h2 class="serif"><em>Nuit</em></h2><p><span data-l="fr">Cinématique. La lumière qui suit le curseur, les associés en grand, quatre chapitres au défilement.</span><span data-l="en">Cinematic. Light that follows the cursor, the partners up front, four chapters on scroll.</span></p></div><span class="go">→</span></div></a>
+  <a class="d c" href="/bb-paris-blocs/"><img class="shot" src="/bb-paris-assets/img/shot-c.jpg" alt="" loading="lazy"><div class="txt"><div><h2 class="serif">Blocs</h2><p><span data-l="fr">Modulaire, aux couleurs de bureau Brandeis Amsterdam. Gravures, cartes empilées, blocs vivants.</span><span data-l="en">Modular, in bureau Brandeis Amsterdam's colours. Engravings, stacked cards, living blocks.</span></p></div><span class="go">→</span></div></a>
 </div>
 <p class="lead" style="font-size:15px;color:#6B6A66"><span data-l="fr">Ce sont des prototypes de la page d'accueil, pas le site final : les liens du menu et les formulaires ne sont pas encore actifs. Les textes anglais sont à valider.</span><span data-l="en">These are homepage prototypes, not the final site: menu links and forms are not active yet. The English copy is to be validated.</span></p>
 <script src="/bb-paris-assets/base.js"></script>

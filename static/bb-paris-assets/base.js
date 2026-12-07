@@ -11,6 +11,8 @@
     document.querySelectorAll('.lang button').forEach(b => b.classList.toggle('on', b.dataset.set === l));
   };
   setLang(qs || localStorage.getItem('bb-lang') || 'fr');
+  // ?shot=1: final state for screenshots (no motion, no prototype ribbon)
+  if (new URLSearchParams(location.search).has('shot')) root.classList.add('shot');
   document.addEventListener('click', e => {
     const b = e.target.closest('.lang button');
     if (b) setLang(b.dataset.set);
@@ -39,6 +41,7 @@
   // ---- animated counters ----
   function count(el) {
     const to = +el.dataset.count, from = +(el.dataset.from || 0), dur = 1600, t0 = performance.now();
+    if (root.classList.contains('shot')) { el.textContent = to; return; }
     const step = t => {
       const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3);
       el.textContent = Math.round(from + (to - from) * e);
