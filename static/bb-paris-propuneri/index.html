@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="fr" data-lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>bureau Brandeis Paris — trois directions</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/bb-paris-assets/base.css">
+<style>
+body{background:#F2EFE8;color:#1E2433;min-height:100vh;display:flex;flex-direction:column;gap:56px;padding:48px}
+header{display:flex;justify-content:space-between;align-items:flex-start}
+h1{font-size:clamp(44px,6vw,84px);line-height:1;letter-spacing:-.035em;max-width:900px}
+h1 em{color:#26307A}
+.lead{max-width:640px;font-size:17px;line-height:1.6;color:#4B4A46}
+.dirs{display:flex;gap:16px}
+.d{flex:1;min-height:420px;border-radius:28px;padding:36px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .5s cubic-bezier(.2,.8,.1,1)}
+.d:hover{transform:translateY(-10px)}
+.d small{font-size:13px;letter-spacing:.08em}
+.d h2{font-size:56px;line-height:1;letter-spacing:-.03em;font-weight:400}
+.d p{font-size:16px;line-height:1.55;max-width:360px}
+.d span.go{font-size:15px}
+.a{background:#fff;color:#111}.a h2 em{color:#26307A}
+.b{background:#0E1230;color:#F4F1EA}.b h2 em{color:#E3A857}.b p{color:rgba(244,241,234,.75)}
+.c{background:#D7E7E5;color:#1F3F3B}.c h2 em{color:#356B66}
+@media(max-width:900px){body{padding:22px}.dirs,header{flex-direction:column;gap:20px}}
+</style>
+</head>
+<body>
+<header>
+  <img src="/bb-paris-assets/img/logo-bb-navy.svg" alt="bureau Brandeis" width="150" height="72">
+  <div style="display:flex;align-items:center;gap:20px"><span class="mono" style="font-size:12px;letter-spacing:.06em;color:#6B6A66"><span data-l="fr">Proposition</span><span data-l="en">Proposal</span> · DigitalGuild.Agency</span><div class="lang mono"><button data-set="fr">FR</button><button data-set="en">EN</button></div></div>
+</header>
+<div style="display:flex;flex-direction:column;gap:24px">
+  <h1 class="serif"><span data-l="fr">Page d'accueil : <em>trois directions.</em></span><span data-l="en">Homepage: <em>three directions.</em></span></h1>
+  <p class="lead"><span data-l="fr">Prototypes animés, en français et en anglais (sélecteur en haut). Faites défiler et survolez : chaque direction a sa propre façon de bouger.</span><span data-l="en">Animated prototypes, in French and English (switch at the top). Scroll and hover: each direction moves in its own way.</span></p>
+</div>
+<div class="dirs">
+  <a class="d a" href="/bb-paris-manifeste/"><small class="mono">A</small><div><h2 class="serif">Manifeste</h2><p><span data-l="fr">Éditorial et typographique. Le mot qui change, la façade qui se dessine, les expertises en grand.</span><span data-l="en">Editorial and typographic. The changing word, the façade drawing itself, expertise writ large.</span></p></div><span class="go">→</span></a>
+  <a class="d b" href="/bb-paris-nuit/"><small class="mono">B</small><div><h2 class="serif"><em>Nuit</em></h2><p><span data-l="fr">Cinématique. La lumière qui suit le curseur, les associés en grand, quatre chapitres au défilement.</span><span data-l="en">Cinematic. Light that follows the cursor, the partners up front, four chapters on scroll.</span></p></div><span class="go">→</span></a>
+  <a class="d c" href="/bb-paris-blocs/"><small class="mono">C</small><div><h2 class="serif">Blocs</h2><p><span data-l="fr">Modulaire, aux couleurs de bureau Brandeis Amsterdam. Gravures, cartes empilées, blocs vivants.</span><span data-l="en">Modular, in bureau Brandeis Amsterdam's colours. Engravings, stacked cards, living blocks.</span></p></div><span class="go">→</span></a>
+</div>
+<p class="lead" style="font-size:15px;color:#6B6A66"><span data-l="fr">Ce sont des prototypes de la page d'accueil, pas le site final : les liens du menu et les formulaires ne sont pas encore actifs. Les textes anglais sont à valider.</span><span data-l="en">These are homepage prototypes, not the final site: menu links and forms are not active yet. The English copy is to be validated.</span></p>
+<script src="/bb-paris-assets/base.js"></script>
+</body>
+</html>

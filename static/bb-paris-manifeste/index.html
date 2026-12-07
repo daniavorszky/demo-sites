@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="fr" data-lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>bureau Brandeis — A · Manifeste (prototype)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/bb-paris-assets/base.css">
+<style>
+:root{--ink:#111;--navy:#26307A;--lamp:#F2C94C;--mute:#C9C9C9;--line:#DDD}
+body{background:#fff;color:var(--ink)}
+.wrap{padding:0 56px}
+nav.top{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:24px 56px;background:rgba(255,255,255,.92);backdrop-filter:blur(8px)}
+nav.top .menu{display:flex;gap:40px;font-size:15px}
+nav.top .menu a{position:relative}
+nav.top .menu a::after{content:"";position:absolute;left:0;bottom:-4px;height:1px;width:100%;background:var(--ink);transform:scaleX(0);transform-origin:right;transition:transform .4s}
+nav.top .menu a:hover::after{transform:scaleX(1);transform-origin:left}
+.right{display:flex;gap:24px;align-items:center}
+.pill{display:inline-flex;gap:10px;align-items:center;padding:14px 22px;border-radius:999px;background:var(--navy);color:#fff;font-size:14px;transition:background .3s}
+.pill:hover{background:var(--ink)}
+.kicker{display:flex;gap:16px;align-items:center;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--navy)}
+.kicker i{display:block;width:40px;height:1px;background:var(--navy)}
+
+/* HERO */
+.hero{padding:72px 56px 40px;display:flex;flex-direction:column;gap:40px}
+.hero h1{font-size:clamp(56px,9.2vw,140px);line-height:.92;letter-spacing:-.035em;max-width:1300px}
+.hero h1 .nv{color:var(--navy);font-style:italic}
+.rot{display:inline-grid;vertical-align:top;position:relative}
+.rot span{grid-area:1/1;font-style:italic;opacity:0;transform:translateY(60%);transition:opacity .6s,transform .8s cubic-bezier(.2,.8,.1,1)}
+.rot span.on{opacity:1;transform:none}
+.rot span.out{opacity:0;transform:translateY(-60%)}
+.rot::after{content:"";position:absolute;left:0;right:0;bottom:.06em;height:.08em;background:var(--lamp);transform-origin:left;animation:ul 2.6s infinite}
+@keyframes ul{0%{transform:scaleX(0)}30%,85%{transform:scaleX(1)}100%{transform:scaleX(1);opacity:0}}
+.hero .row{display:flex;justify-content:space-between;align-items:flex-end;gap:40px}
+.hero p{font-size:19px;line-height:1.55;color:#333;max-width:460px}
+.cta{display:flex;gap:28px;align-items:center;margin-top:28px;font-size:16px}
+.btn{display:inline-block;padding:18px 28px;border-radius:999px;background:var(--ink);color:#fff;transition:transform .3s}
+.facade{position:relative;width:min(640px,48vw)}
+.facade img{filter:grayscale(1) brightness(1.04);transition:filter 1.4s 2.3s}
+.facade.in img{filter:none} /* the windows "light up" once the drawing is done */
+
+/* EXPERTISE list with cursor-follow portrait */
+.exp{padding:140px 56px 120px;position:relative}
+.exp .head{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:1px solid var(--ink);padding-bottom:24px;margin-bottom:8px}
+.exp .head p{font-size:17px;line-height:1.55;color:#333;max-width:420px}
+.exp ul{list-style:none}
+.exp li{display:flex;justify-content:space-between;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.exp li .w{font-size:clamp(44px,6vw,88px);line-height:1;letter-spacing:-.03em;color:var(--mute);transition:color .35s, transform .5s cubic-bezier(.2,.8,.1,1)}
+.exp li .w .arr{display:inline-block;opacity:0;transform:translateX(-20px);transition:.4s}
+.exp li .n{font-size:13px;color:#8A8A8A}
+.exp ul:not(:hover) li:first-child .w,.exp li:hover .w{color:var(--navy);font-style:italic;transform:translateX(16px)}
+.exp li:hover .w .arr{opacity:1;transform:none}
+.exp ul:hover li:not(:hover) .w{color:var(--mute)}
+.follow{position:fixed;left:0;top:0;width:220px;height:260px;pointer-events:none;z-index:40;opacity:0;transform:translate(-50%,-50%) rotate(3deg) scale(.8);transition:opacity .3s, transform .3s;background:#eee center/cover}
+.follow.on{opacity:1;transform:translate(-50%,-50%) rotate(3deg) scale(1)}
+
+/* PINNED QUOTE */
+.pin{height:260vh;background:var(--navy);position:relative}
+.pin .stage{position:sticky;top:0;height:100vh;display:flex;align-items:center;gap:80px;padding:0 56px;color:#fff}
+.pin img{width:min(380px,28vw);aspect-ratio:3/4;object-fit:cover;filter:grayscale(1);clip-path:inset(100% 0 0 0);transition:clip-path 1.4s cubic-bezier(.6,.1,.2,1)}
+.pin.in img{clip-path:inset(0)}
+.pin .k{color:var(--lamp);margin-bottom:36px}
+.pin blockquote{font-size:clamp(34px,4.4vw,64px);line-height:1.06;letter-spacing:-.025em}
+.pin blockquote .wd{opacity:.14;transition:opacity .25s}
+.pin blockquote .wd.lit{opacity:1}
+.pin blockquote .wd.y{color:var(--lamp);font-style:italic}
+.pin .note{margin-top:36px;font-size:16px;line-height:1.6;color:#C9CCE6;max-width:560px}
+
+/* TEAM */
+.team{padding:120px 56px}
+.team .head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:48px}
+.team h2{font-size:clamp(48px,6vw,88px);letter-spacing:-.03em;line-height:1}
+.team h2 em{color:var(--navy)}
+.grid{display:flex;gap:24px}
+.card{flex:1;display:flex;flex-direction:column;gap:12px}
+.card .ph{height:380px;background:#EFEFEF;overflow:hidden}
+.card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.8,.1,1)}
+.card:hover .ph img{transform:scale(1.06)}
+.card b{font-weight:400;font-size:24px}
+.card small{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#666}
+
+footer{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;padding:80px 56px 64px;border-top:1px solid var(--ink)}
+footer h2{font-size:clamp(64px,8.5vw,120px);line-height:.92;letter-spacing:-.04em}
+footer h2 em{color:var(--navy)}
+footer .addr{display:flex;flex-direction:column;align-items:flex-end;gap:16px;text-align:right;font-size:15px;line-height:1.6;color:#333}
+
+@media (max-width:820px){
+  .wrap,.hero,.exp,.team,footer,nav.top,.pin .stage{padding-left:22px;padding-right:22px}
+  nav.top .menu{display:none}
+  .hero .row,.team .grid,footer,.exp .head{flex-direction:column;align-items:flex-start}
+  .facade{width:100%}
+  .pin .stage{flex-direction:column;justify-content:center;gap:28px}
+  .pin img{width:46vw}
+  .grid{flex-wrap:wrap}.card{flex:1 1 45%}.card .ph{height:240px}
+  footer .addr{align-items:flex-start;text-align:left}
+}
+</style>
+</head>
+<body>
+<nav class="top">
+  <img src="/bb-paris-assets/img/logo-bb-black.svg" alt="bureau Brandeis" width="134" height="64">
+  <div class="menu">
+    <a href="#"><span data-l="fr">Le cabinet</span><span data-l="en">About us</span></a>
+    <a href="#exp"><span data-l="fr">Expertises</span><span data-l="en">Expertise</span></a>
+    <a href="#team"><span data-l="fr">Équipe</span><span data-l="en">Team</span></a>
+    <a href="#"><span data-l="fr">Publications</span><span data-l="en">Insights</span></a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div class="right">
+    <div class="lang"><button data-set="fr">FR</button><button data-set="en">EN</button></div>
+    <a class="pill" href="#contact" data-magnet><span data-l="fr">Nous écrire</span><span data-l="en">Get in touch</span> →</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="kicker mono rv"><span>Paris · Amsterdam</span><i></i><span data-l="fr">Conseil &amp; contentieux depuis 2021</span><span data-l="en">Advisory &amp; litigation since 2021</span></div>
+  <h1 class="serif lines">
+    <span data-l="fr"><span class="ln"><span>Les affaires se gagnent</span></span><span class="ln"><span><span class="nv">bien avant</span> le juge. Avec</span></span><span class="ln"><span>du <span class="rot" data-rot><span class="on">courage.</span><span>stratégie.</span><span>précision.</span><span>indépendance.</span></span></span></span></span>
+    <span data-l="en"><span class="ln"><span>Cases are won <span class="nv">long</span></span></span><span class="ln"><span><span class="nv">before</span> the judge. With</span></span><span class="ln"><span><span class="rot" data-rot><span class="on">courage.</span><span>strategy.</span><span>precision.</span><span>independence.</span></span></span></span></span>
+  </h1>
+  <div class="row">
+    <div class="rv" data-d="2">
+      <p><span data-l="fr">Le sens de la stratégie, l'indépendance d'esprit, la précision et le courage. Un cabinet d'avocats d'affaires qui ne répond qu'à ses clients.</span><span data-l="en">A sense of strategy, independence of mind, precision and courage. A business law firm that answers only to its clients.</span></p>
+      <div class="cta"><a class="btn" href="#exp" data-magnet><span data-l="fr">Découvrir nos expertises</span><span data-l="en">Explore our expertise</span> →</a><a href="#team" style="text-decoration:underline"><span data-l="fr">Rencontrer l'équipe</span><span data-l="en">Meet the team</span></a></div>
+    </div>
+    <div class="facade draw" data-io><img src="/bb-paris-assets/img/facade.png" alt=""></div>
+  </div>
+</header>
+
+<section class="exp" id="exp">
+  <div class="head rv"><span class="kicker mono">02 — <span data-l="fr">Nos expertises</span><span data-l="en">Our expertise</span></span><p><span data-l="fr">Nous avons un penchant pour les outsiders. Ceux qui bousculent les conventions et défient la majorité.</span><span data-l="en">We have a soft spot for outsiders. Those who challenge conventions and defy the majority.</span></p></div>
+  <ul>
+    <li data-img="/bb-paris-assets/img/david.png"><span class="w serif"><span data-l="fr">Concurrence</span><span data-l="en">Competition</span> <span class="arr">→</span></span><span class="n mono">01</span></li>
+    <li data-img="/bb-paris-assets/img/sarah.png"><span class="w serif"><span data-l="fr">Droit des sociétés</span><span data-l="en">Corporate law</span> <span class="arr">→</span></span><span class="n mono">02</span></li>
+    <li data-img="/bb-paris-assets/img/serge.png"><span class="w serif"><span data-l="fr">Droit du travail</span><span data-l="en">Employment law</span> <span class="arr">→</span></span><span class="n mono">03</span></li>
+    <li data-img="/bb-paris-assets/img/damien.png"><span class="w serif"><span data-l="fr">Propriété intellectuelle</span><span data-l="en">Intellectual property</span> <span class="arr">→</span></span><span class="n mono">04</span></li>
+    <li data-img="/bb-paris-assets/img/luca.png"><span class="w serif"><span data-l="fr">Tech &amp; données</span><span data-l="en">Tech &amp; data</span> <span class="arr">→</span></span><span class="n mono">05</span></li>
+  </ul>
+  <div class="follow" id="follow"></div>
+</section>
+
+<section class="pin" id="pin" data-io>
+  <div class="stage">
+    <img src="/bb-paris-assets/img/brandeis.png" alt="Louis D. Brandeis">
+    <div>
+      <div class="k mono">03 — <span data-l="fr">DÉFIER L'IMMOBILISME</span><span data-l="en">CHALLENGING THE STATUS QUO</span></div>
+      <blockquote class="serif" data-l="fr" data-words>« Nous ne répondons qu'à nos clients. C'est ce qui nous permet de vous dire ce que nous pensons, |plutôt que ce que vous espériez entendre. »</blockquote>
+      <blockquote class="serif" data-l="en" data-words>“We answer only to our clients. That is what allows us to tell you what we think, |rather than what you hoped to hear.”</blockquote>
+      <p class="note"><span data-l="fr">Notre nom rend hommage à Louis D. Brandeis (1856–1941), « l'avocat du peuple », juge à la Cour suprême des États-Unis, qui n'a jamais eu peur de prendre position contre l'ordre établi.</span><span data-l="en">Our name honours Louis D. Brandeis (1856–1941), “the people's lawyer” and US Supreme Court Justice, who was never afraid to take a stand against the establishment.</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="team" id="team">
+  <div class="head"><h2 class="serif rv"><span data-l="fr">15 avocats. <em>Une ligne.</em></span><span data-l="en">15 lawyers. <em>One line.</em></span></h2><a href="#" style="text-decoration:underline"><span data-l="fr">Toute l'équipe</span><span data-l="en">Full team</span> →</a></div>
+  <div class="grid">
+    <div class="card rv" data-d="1"><div class="ph"><img src="/bb-paris-assets/img/david.png" alt=""></div><b class="serif">David Reingewirtz</b><small class="mono"><span data-l="fr">Associé fondateur</span><span data-l="en">Founding partner</span></small></div>
+    <div class="card rv" data-d="2"><div class="ph"><img src="/bb-paris-assets/img/sarah.png" alt=""></div><b class="serif">Sarah Subrémon</b><small class="mono"><span data-l="fr">Associée fondatrice</span><span data-l="en">Founding partner</span></small></div>
+    <div class="card rv" data-d="3"><div class="ph"><img src="/bb-paris-assets/img/serge.png" alt=""></div><b class="serif">Serge Wilinski</b><small class="mono"><span data-l="fr">Associé</span><span data-l="en">Partner</span></small></div>
+    <div class="card rv" data-d="4"><div class="ph"><img src="/bb-paris-assets/img/damien.png" alt=""></div><b class="serif">Damien Meyniel</b><small class="mono"><span data-l="fr">Avocat collaborateur senior</span><span data-l="en">Senior associate</span></small></div>
+  </div>
+</section>
+
+<footer id="contact">
+  <h2 class="serif lines"><span data-l="fr"><span class="ln"><span>Parlons <em>stratégie.</em></span></span></span><span data-l="en"><span class="ln"><span>Let's talk <em>strategy.</em></span></span></span></h2>
+  <div class="addr"><img src="/bb-paris-assets/img/logo-bb-black.svg" alt="bureau Brandeis" width="168" height="80"><span>22 avenue Franklin D. Roosevelt, 75008 Paris<br>info@bureaubrandeis.fr · +33 (0)1 89 16 06 90</span></div>
+</footer>
+
+<div class="proto"><a href="/bb-paris-propuneri/">← <span data-l="fr">Les 3 directions</span><span data-l="en">All 3 directions</span></a> · A · Manifeste</div>
+
+<script src="/bb-paris-assets/base.js"></script>
+<script>
+// rotating last word
+document.querySelectorAll('[data-rot]').forEach(r => {
+  const w = [...r.children]; let i = 0;
+  setInterval(() => {
+    w[i].classList.remove('on'); w[i].classList.add('out');
+    const prev = w[i]; setTimeout(() => prev.classList.remove('out'), 800);
+    i = (i + 1) % w.length; w[i].classList.add('on');
+  }, 2600);
+});
+
+// cursor-follow portrait on expertise rows
+const f = document.getElementById('follow');
+let fx = 0, fy = 0, tx = 0, ty = 0;
+document.querySelectorAll('.exp li').forEach(li => {
+  li.addEventListener('pointerenter', () => { f.style.backgroundImage = `url(${li.dataset.img})`; f.classList.add('on'); });
+  li.addEventListener('pointerleave', () => f.classList.remove('on'));
+});
+addEventListener('pointermove', e => { tx = e.clientX + 140; ty = e.clientY; });
+(function loop(){ fx += (tx - fx) * .14; fy += (ty - fy) * .14; f.style.left = fx + 'px'; f.style.top = fy + 'px'; requestAnimationFrame(loop); })();
+
+// pinned quote: words light up with scroll
+document.querySelectorAll('[data-words]').forEach(bq => {
+  const [a, b] = bq.textContent.split('|');
+  const mk = (t, cls) => t.trim().split(/\s+/).map(x => `<span class="wd ${cls}">${x}</span>`).join(' ');
+  bq.innerHTML = mk(a, '') + ' ' + mk(b, 'y');
+});
+const pin = document.getElementById('pin');
+addEventListener('scroll', () => {
+  const p = bbProgress(pin);
+  pin.querySelectorAll('blockquote').forEach(bq => {
+    const ws = bq.querySelectorAll('.wd'), n = Math.round(p * 1.25 * ws.length);
+    ws.forEach((w, i) => w.classList.toggle('lit', i < n));
+  });
+}, { passive: true });
+</script>
+</body>
+</html>
